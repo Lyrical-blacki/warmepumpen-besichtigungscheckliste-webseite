@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Wärmepumpen-Check</title>
+<meta name="claude:search" content="Geführte Checkliste für den Besichtigungstermin einer Wärmepumpe, gemacht fürs Handy. Man geht zwölf Schritte vom Küchentisch über Heizungskeller und Räume bis zum Aufstellort durch, trägt Daten ein und macht Pflichtfotos. Am Ende stehen offene Punkte, überschlägige Heizlast, Hinweise und ein PDF-Bericht. Blau und weiß mit Hausschnitt. Auch: Vor-Ort-Aufnahme, Aufmaß, Heizungs-Check.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10161d);--ink:light-dark(#14202c,#eaf0f6);--mut:light-dark(#526172,#a3b1c0);--line:light-dark(#c6d0da,#3a4858);--soft:light-dark(#eef3f8,#1a232d);--blue:#0b57a4;--link:light-dark(#0b57a4,#82bbf5);--red:light-dark(#c42214,#ff8b7c);--redbg:light-dark(#fdeceA,#3a1c1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Barlow,"DIN Alternate",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed","DIN Condensed",Arial,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,8vw,52px)}h2{font-size:26px}h3{font-size:21px}p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:48px;padding:10px 18px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-weight:600;cursor:pointer;touch-action:manipulation}
+button.main{background:var(--blue);border-color:var(--blue);color:#fff}
+button.flat{border-color:transparent;background:none;color:var(--link);padding-inline:8px}
+button.danger{color:var(--red)}
+button:disabled{opacity:.55}
+:focus-visible{outline:3px solid #f0a000;outline-offset:2px}
+a{color:var(--link)}
+.wrap{max-width:820px;margin:auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.top{background:var(--blue);color:#fff}
+.home .wrap{padding-top:26px}
+.home h1+p{margin:10px 0 18px;max-width:34em}
+.home button.main{background:#fff;color:#0b57a4;border-color:#fff;width:100%;font-size:19px;min-height:56px}
+.home svg{display:block;width:100%;height:auto;margin-top:18px}
+.sec{padding-block:28px}.sec h2{margin-bottom:12px}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.item>button:first-child{flex:1;border:0;text-align:start;padding:14px 0;border-radius:0;background:none}
+.item small{display:block;font-weight:400;color:var(--mut);font-size:15px}
+.pack{columns:2 260px;column-gap:32px;margin:0;padding-inline-start:20px}.pack li{break-inside:avoid;margin-bottom:6px}
+.bar{padding-block:8px 14px}
+.bar .row{display:flex;justify-content:space-between;gap:8px}
+.bar button{background:none;border-color:#ffffff88;color:#fff;min-height:44px;padding:6px 14px}
+.bar h1{font-size:32px;margin:14px 0 4px}
+.pipe{display:flex;gap:3px;margin-top:14px}.pipe i{flex:1;height:8px;border-radius:4px;background:#ffffff40}.pipe .d{background:#fff}.pipe .o{background:#ff9d8f}.pipe .n{box-shadow:0 0 0 2px #0b57a4,0 0 0 4px #fff}
+#stat{font-size:14px;color:var(--mut);padding-top:10px}
+form{padding:8px 0 28px}
+.f{padding:16px 0;border-bottom:1px solid var(--line)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.hd label,.hd .lab{font-weight:600}
+.must::after{content:" *";color:var(--red)}
+.na{min-height:44px;padding:4px 10px;font-size:14px;font-weight:500;color:var(--mut);flex:none}
+.na[aria-pressed=true]{background:var(--mut);color:var(--bg);border-color:var(--mut)}
+.hint{font-size:15px;color:var(--mut);margin-bottom:8px}
+.in{display:flex;align-items:center;gap:10px}
+input,textarea{width:100%;min-height:50px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-size:18px}
+textarea{min-height:88px;resize:vertical;display:block}
+.in.num input{max-width:190px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{font-weight:500;padding:9px 14px}
+.opts button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.ph button.t{padding:0;aspect-ratio:1;overflow:hidden;border:0;height:auto}.ph img{width:100%;height:100%;object-fit:cover;display:block;background:var(--soft)}
+.acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.acts button{flex:1 1 130px}
+.cam{border-color:var(--link);color:var(--link)}
+.note{background:var(--soft);padding:14px 16px;border-radius:8px;margin-top:16px}
+.warn{background:var(--redbg)}.note b{display:block}.note ul{margin:6px 0 0;padding-inline-start:20px}
+.big{font:700 44px/1.05 "Barlow Semi Condensed",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.room{border:1.5px solid var(--line);border-radius:10px;padding:4px 14px 12px;margin-top:16px}
+.room>.hd{padding-top:10px}
+.foot{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-block:10px max(10px,env(safe-area-inset-bottom))}
+.foot .wrap{display:flex;gap:10px}.foot button{flex:1}.foot .main{flex:2}
+.miss{list-style:none;margin:0;padding:0}.miss button{width:100%;text-align:start;margin-bottom:8px;font-weight:500}.miss small{display:block;color:var(--mut)}
+dialog{border:0;border-radius:12px;padding:20px;width:min(560px,calc(100vw - 24px));max-height:88vh;background:var(--bg);color:var(--ink);overflow:auto}dialog::backdrop{background:#000a}
+dialog img{width:100%;max-height:60vh;object-fit:contain;display:block;margin-block:12px}
+.steps button{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 4px;text-align:start;font-weight:500}.steps b{font-weight:600;color:var(--red);flex:none}.steps b.ok{color:var(--link)}.steps .z{font-weight:700;margin-top:16px}
+.steps [aria-current]{font-weight:700;background:var(--soft)}
+#toast{position:fixed;left:16px;right:16px;bottom:92px;margin:auto;max-width:520px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:8px;z-index:9}
+#toast:empty{display:none}
+[hidden]{display:none!important}
+</style>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head><body>
+<main id="app"><div class="top home"><div class="wrap" style="padding-bottom:26px"><h1>Wärmepumpen-Check</h1><p>Wird geladen …</p></div></div></main>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<input type="file" id="cam" accept="image/*" capture="environment" hidden><input type="file" id="gal" accept="image/*" multiple hidden>
+<script>
+{
+const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=v=>{let s=String(v??'').replace(/\s/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return s!==''&&isFinite(s)?+s:null};
+const de=(n,d=0)=>n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+/* ---------- Fragen. m = Pflicht, h = Hilfe, if = nur zeigen wenn ---------- */
+const q=t=>(k,l,x={})=>({t,k,l,...x}), T=q('text'),A=q('area'),D=q('date'),P=q('photo');
+const N=(k,l,u,x={})=>({t:'num',k,l,u,...x}), C=(k,l,o,x={})=>({t:'one',k,l,o,...x}), M=(k,l,o,x={})=>({t:'many',k,l,o,...x});
+const m={m:1}, JN=['Ja','Nein','Unklar'];
+const has=(v,x)=>Array.isArray(v)&&v.includes(x);
+const unit=g=>({Erdgas:g('gaseinheit')||'kWh','Heizöl':'Liter','Flüssiggas':'Liter',Pellets:'kg',Scheitholz:'Raummeter'})[g('traeger')]||'kWh';
+const ROOM=[
+ T('name','Raum',{...m,h:'z. B. Wohnzimmer EG'}),N('qm','Fläche','m²'),N('soll','Wunschtemperatur','°C'),
+ C('art','Heizfläche',['Heizkörper','Fußbodenheizung','Wandheizung','Keine'],m),
+ C('hk','Bauart',['Typ 10','Typ 11','Typ 21','Typ 22','Typ 33','Gliederheizkörper','Röhrenheizkörper','Konvektor','Badheizkörper'],{...m,h:'Von oben schauen: erste Ziffer = Anzahl Platten, zweite = Anzahl Lamellenbleche.',if:g=>g('art')=='Heizkörper'}),
+ N('b','Breite','mm',{...m,if:g=>g('art')=='Heizkörper'}),N('ho','Höhe','mm',{...m,if:g=>g('art')=='Heizkörper'}),
+ N('ti','Tiefe','mm',{if:g=>g('art')=='Heizkörper'}),N('anz','Anzahl gleicher Heizkörper','Stück',{if:g=>g('art')=='Heizkörper'}),
+ C('ventil','Ventil',['Voreinstellbar','Nicht voreinstellbar','Unklar'],{h:'Wichtig für den hydraulischen Abgleich.',if:g=>g('art')=='Heizkörper'}),
+ N('va','Verlegeabstand','cm',{if:g=>g('art')=='Fußbodenheizung'}),
+ P('foto','Foto der Heizfläche mit Ventil'),T('notiz','Notiz')];
+const S=[
+{id:'kunde',z:'Am Küchentisch',n:'Kunde und Termin',f:[
+ T('name','Name des Kunden',m),T('strasse','Straße und Hausnummer',m),T('ort','PLZ und Ort',{...m,h:'Die PLZ bestimmt später die Norm-Außentemperatur.'}),
+ T('tel','Telefon',{...m,im:'tel'}),T('mail','E-Mail',{im:'email'}),D('datum','Datum der Besichtigung',m),
+ C('rolle','Der Kunde ist',['Eigentümer, wohnt selbst dort','Vermieter','Eigentümergemeinschaft','Mieter'],m),
+ C('dsgvo','Einverstanden mit Fotos und Speicherung der Daten?',['Ja','Nein'],{...m,h:'Kurz fragen, bevor du fotografierst.'}),
+ P('haus','Hausansicht von der Straße',m)]},
+{id:'gebaeude',z:'Am Küchentisch',n:'Gebäude',f:[
+ C('typ','Gebäudetyp',['Freistehendes Einfamilienhaus','Doppelhaushälfte','Reihenendhaus','Reihenmittelhaus','Zweifamilienhaus','Mehrfamilienhaus','Gewerbe / gemischt'],m),
+ N('bj','Baujahr des Gebäudes','',m),N('flaeche','Beheizte Wohnfläche','m²',m),N('we','Wohneinheiten','',m),N('etagen','Beheizte Etagen',''),
+ N('pers','Personen im Haushalt','',{...m,h:'Für den Warmwasserbedarf.'}),
+ C('keller','Keller',['Beheizt','Teilweise beheizt','Unbeheizt','Kein Keller'],m),
+ M('daemm','Nachträglich gedämmt',['Fassade','Dach / oberste Decke','Kellerdecke','Nichts','Unbekannt'],m),T('daemmtxt','Dämmung: Jahr und Stärke',{h:'z. B. Dach 2010, 20 cm'}),
+ C('fenster','Fenster',['Einfachglas','2-fach, vor 1995','2-fach, ab 1995','3-fach','Gemischt'],m),
+ T('sanplan','Geplante Sanierungen oder Anbau',{h:'Beeinflusst die Heizlast. Erst dämmen, dann auslegen.'}),
+ C('denkmal','Denkmalschutz oder Gestaltungssatzung?',JN,m),
+ M('unterlagen','Unterlagen vorhanden',['Grundrisse','Energieausweis','Heizlastberechnung','Sanierungsfahrplan','Keine']),
+ P('plaene','Grundrisse und Energieausweis abfotografieren')]},
+{id:'verbrauch',z:'Am Küchentisch',n:'Energieverbrauch',f:[
+ C('traeger','Energieträger',['Erdgas','Heizöl','Flüssiggas','Pellets','Scheitholz','Fernwärme','Strom'],m),
+ C('gaseinheit','Einheit auf der Rechnung',['kWh','m³'],{if:g=>g('traeger')=='Erdgas'}),
+ N('v1','Verbrauch letztes Jahr',unit,{...m,h:'Verbrauch, nicht Kosten. Bei Öl nicht die Tankmenge, sondern den Jahresverbrauch.'}),N('v2','Verbrauch vorletztes Jahr',unit),N('v3','Verbrauch vor drei Jahren',unit),
+ C('wwdrin','Warmwasser im Verbrauch enthalten?',JN,m),
+ M('zusatz','Weitere Wärmequellen',['Kaminofen','Solarthermie','Klimaanlage','Keine'],m),
+ N('holz','Kaminholz pro Jahr','Raummeter',{if:g=>has(g('zusatz'),'Kaminofen')}),
+ C('teilbeheizt','Werden alle Räume normal beheizt?',['Ja','Nein, einige bleiben kalt'],{...m,h:'Bleiben Räume kalt, ist der echte Bedarf höher als der Verbrauch.'}),
+ N('strom','Haushaltsstrom pro Jahr','kWh'),
+ P('rechnung','Letzte Abrechnungen',{...m,h:'Alle Seiten mit Verbrauch und Zeitraum.'})],live:'last'},
+{id:'wunsch',z:'Am Küchentisch',n:'Wünsche und Förderung',f:[
+ C('wpart','Gewünschte Wärmepumpe',['Luft/Wasser Monoblock','Luft/Wasser Split','Sole/Wasser','Noch offen'],m),T('marke','Wunschhersteller'),
+ M('extras','Zusätzlich gewünscht',['Kühlen im Sommer','Warmwasser über Wärmepumpe','Smartphone-Steuerung','Keine Extras']),
+ C('pv','Photovoltaik',['Vorhanden','Geplant','Nein'],m),N('pvkwp','PV-Leistung','kWp',{if:g=>['Vorhanden','Geplant'].includes(g('pv'))}),
+ C('wallbox','Wallbox',['Vorhanden','Geplant','Nein'],m),
+ T('termin','Wunschtermin für den Einbau'),
+ C('laeuft','Funktioniert die alte Heizung noch?',['Ja','Nein, Ausfall'],{...m,h:'Wichtig für die Förderung und für eine Übergangslösung.'}),
+ C('auftrag','Wurde schon ein Auftrag erteilt oder begonnen?',['Nein','Ja'],m),
+ C('eink','Einkommensbonus',['Kommt wohl infrage','Eher nicht','Kunde prüft'],{h:'Maßgeblich ist das zu versteuernde Haushaltseinkommen. Keine Beträge notieren, der Kunde weist es selbst nach.'}),
+ A('wunschtxt','Was ist dem Kunden besonders wichtig?')],live:'foerder'},
+{id:'heizung',z:'Im Heizungskeller',n:'Vorhandene Heizung',f:[
+ P('typenschild','Typenschild des Kessels',{...m,h:'Nah heran, gerade halten, Licht dazu. Danach prüfen, ob alles lesbar ist.'}),
+ T('hersteller','Hersteller',m),T('modell','Typ / Modell',m),N('kbj','Baujahr der Heizung','',m),N('kw','Nennleistung','kW',m),
+ C('kart','Bauart',['Konstanttemperatur','Niedertemperatur','Brennwert','Fernwärmestation','Elektro / Nachtspeicher','Unklar'],m),
+ P('heizraum','Heizung komplett mit Umgebung',{...m,h:'Mehrere Bilder: von vorne, links, rechts.'}),
+ N('vl','Vorlauftemperatur jetzt','°C',{...m,h:'Am Thermometer oder Regler ablesen.'}),N('rl','Rücklauftemperatur jetzt','°C'),N('at','Außentemperatur jetzt','°C',m),
+ T('kurve','Heizkurve: Steigung und Niveau',{h:'Aus dem Regler, am besten auch abfotografieren.'}),
+ N('stunden','Brennerstunden','h'),N('starts','Brennerstarts',''),
+ P('regler','Regler und Einstellungen'),
+ C('abgas','Schornstein nach dem Umbau',['Wird frei','Wird vom Kamin weiter genutzt','Unklar']),
+ C('tank','Öltank',['Kunststoff, im Keller','Stahl, im Keller','Erdtank'],{...m,if:g=>g('traeger')=='Heizöl'}),N('tankl','Tankgröße','Liter',{if:g=>g('traeger')=='Heizöl'}),N('rest','Restmenge Öl','Liter',{if:g=>g('traeger')=='Heizöl'}),
+ P('tankfoto','Öltank mit Zugang',{...m,if:g=>g('traeger')=='Heizöl'}),
+ C('gasrest','Gas noch anderweitig genutzt?',['Nein','Ja, Herd','Ja, Kamin oder anderes'],{...m,h:'Entscheidet, ob der Gasanschluss abgemeldet werden kann.',if:g=>g('traeger')=='Erdgas'}),
+ C('asbest','Verdacht auf Asbest?',['Nein','Ja','Unklar'],{...m,h:'Dichtschnüre, Flexplatten, alte Rohrisolierung. Nichts anbohren oder abbrechen.'})]},
+{id:'ww',z:'Im Heizungskeller',n:'Warmwasser',f:[
+ C('wwart','Warmwasser heute',['Speicher an der Heizung','Kombitherme','Durchlauferhitzer','Elektro-Speicher','Frischwasserstation','Warmwasser-Wärmepumpe'],m),
+ N('spl','Speichergröße','Liter',{...m,if:g=>/Speicher/.test(g('wwart'))}),N('spbj','Baujahr des Speichers','',{if:g=>/Speicher/.test(g('wwart'))}),
+ N('wwt','Eingestellte Temperatur','°C'),C('zirk','Zirkulationsleitung',JN,m),N('baeder','Anzahl Bäder',''),
+ M('komfort','Hoher Verbrauch durch',['Große Badewanne','Regendusche','Whirlpool','Nichts davon'],m),
+ P('spfoto','Speicher mit Typenschild und Anschlüssen',{...m,if:g=>/Speicher/.test(g('wwart'))})]},
+{id:'hydraulik',z:'Im Heizungskeller',n:'Rohre und Heizkreise',f:[
+ C('rohr','Rohrsystem',['Zweirohr','Einrohr','Gemischt','Unklar'],m),N('kreise','Anzahl Heizkreise','',m),
+ M('kreisart','Heizkreise für',['Heizkörper','Fußbodenheizung','Lüftung / Pool'],m),
+ C('dicht','Fußbodenheizung sauerstoffdicht?',JN,{...m,h:'Alte Kunststoffrohre lassen oft Sauerstoff durch. Dann ist eine Systemtrennung nötig.',if:g=>has(g('kreisart'),'Fußbodenheizung')}),
+ C('mat','Rohrmaterial',['Kupfer','Stahl schwarz','C-Stahl','Verbundrohr','Gemischt'],m),T('dn','Größe der Hauptleitung',{...m,h:'Außen messen, z. B. Kupfer 28 mm oder Stahl 1 Zoll. Entscheidet über den möglichen Volumenstrom.'}),
+ P('rohrfoto','Hauptleitung mit Zollstock daneben',m),P('verteiler','Pumpen, Mischer, Verteiler',m),
+ T('pumpe','Umwälzpumpe: Typ und Stufe'),C('puffer','Pufferspeicher',['Vorhanden','Nein']),N('mag','Ausdehnungsgefäß','Liter'),N('druck','Anlagendruck','bar'),
+ C('wasser','Heizungswasser',['Klar','Dunkel / schlammig','Nicht geprüft'],{h:'Kurz am Entleerungshahn in ein Glas ablassen, wenn der Kunde zustimmt.'}),
+ N('haerte','Wasserhärte','°dH',{h:'Beim Wasserversorger online nachsehen.'})]},
+{id:'innen',z:'Im Heizungskeller',n:'Aufstellung innen',f:[
+ T('raum','Wo soll die Inneneinheit hin?',m),N('ril','Freie Breite','cm',m),N('rib','Freie Tiefe','cm',m),N('rih','Raumhöhe','cm',m),
+ P('stell','Stellfläche innen',m),N('tuer','Engste Stelle auf dem Transportweg','cm',{...m,h:'Schmalste Tür oder Treppe messen.'}),T('weg','Hindernisse auf dem Weg',{h:'Wendeltreppe, niedrige Decke, enge Kurve'}),P('wegfoto','Kellertreppe und Türen',m),
+ C('abfluss','Abfluss im Raum',['Vorhanden','Fehlt, Hebeanlage nötig','Unklar'],m),
+ N('leitung','Leitungsweg innen bis Außengerät','m',{...m,h:'Einfache Länge, inklusive Höhenunterschied.'}),
+ N('wand','Wandstärke an der Durchführung','cm',m),C('wandmat','Wandmaterial',['Mauerwerk','Beton','Naturstein','Holz','Unklar'],m),C('nass','Durchführung',['Oberirdisch','Unter der Erde'],{...m,h:'Unter der Erde muss sie gegen drückendes Wasser abgedichtet werden.'}),
+ P('durchinnen','Wanddurchführung von innen',m)]},
+{id:'elektro',z:'Im Heizungskeller',n:'Elektro und Zählerschrank',info:'Nur Tür öffnen, keine Abdeckungen abnehmen. Alles Weitere prüft die Elektrofachkraft.',f:[
+ P('zs','Zählerschrank, Tür offen, komplett',m),P('zaehler','Zähler mit Zählernummer',m),
+ N('zsbj','Baujahr des Zählerschranks',''),C('zplatz','Freier Zählerplatz',JN,m),C('platz','Platz für neue Sicherungen',JN,m),
+ C('sls','SLS-Schalter vorhanden?',JN,{...m,h:'Selektiver Hauptschalter im unteren Bereich vor dem Zähler.'}),C('uess','Überspannungsschutz',JN),
+ N('hak','Hausanschluss-Sicherung','A',{h:'Steht oft auf dem Hausanschlusskasten. Nicht öffnen.'}),P('hakfoto','Hausanschlusskasten',m),
+ T('netz','Netzbetreiber',{...m,h:'Steht auf der Stromrechnung. Dort muss die Wärmepumpe angemeldet werden.'}),
+ N('kabel','Kabelweg Zählerschrank bis Wärmepumpe','m',m),C('lan','Internet am Aufstellort',['LAN vorhanden','WLAN reicht','Kein Empfang'],m)]},
+{id:'raeume',z:'Durch die Räume',n:'Heizkörper und Flächen',info:'Raum für Raum, von unten nach oben. Vergiss Flur, Bad und Gäste-WC nicht.',f:[
+ N('vlkalt','Vorlauftemperatur an sehr kalten Tagen','°C',{h:'Falls bekannt. Bis etwa 55 °C arbeitet eine Wärmepumpe gut.'}),
+ C('kaltraum','Räume, die nicht richtig warm werden?',['Nein','Ja'],m),T('kaltwo','Welche?',{...m,if:g=>g('kaltraum')=='Ja'})],rooms:1},
+{id:'aussen',z:'Draußen',n:'Aufstellort außen',f:[
+ T('platzort','Wo soll das Außengerät hin?',{...m,h:'z. B. Garten, Nordseite neben Terrasse'}),
+ C('mont','Aufstellung',['Auf dem Boden','An der Wand','Auf dem Dach'],m),C('grund','Untergrund',['Rasen / Erde','Pflaster','Beton','Kies'],m),
+ P('ortfoto','Aufstellort von vorne, mit Zollstock',m),P('ortseiten','Aufstellort von links und rechts',m),
+ M('zone','Was liegt im Schutzbereich?',['Nichts davon','Fenster oder Tür','Lichtschacht','Kellerabgang','Gully / Bodenablauf','Lüftungsöffnung','Fallrohr','Steckdose / Schalter / Lampe','Senke / Mulde','Gehweg / Stellplatz','Nachbargrundstück'],{...m,h:'Für Geräte mit Propan (R290). Schau rundum mindestens 1 m, nach vorne besser 2 m. Es gilt das Maß aus der Herstelleranleitung.'}),
+ N('grenze','Abstand zur Grundstücksgrenze','m',m),
+ N('nb','Abstand zum nächsten Nachbarfenster','m',{...m,h:'Zum nächsten Schlaf- oder Wohnraumfenster.'}),
+ C('gebiet','Gebietsart',['Reines Wohngebiet','Allgemeines Wohngebiet','Mischgebiet / Dorfgebiet','Gewerbegebiet','Unklar'],{...m,h:'Steht im Bebauungsplan der Gemeinde.'}),
+ C('lage','Lage des Geräts',['Frei stehend','An einer Wand','In einer Ecke'],{...m,h:'Wände werfen Schall zurück. Ecken sind am lautesten.'}),
+ N('lw','Schallleistung nachts laut Datenblatt','dB(A)',{h:'Falls das Gerät schon feststeht.'}),
+ P('nachbar','Blick zum Nachbarn',m),C('schlaf','Eigenes Schlafzimmer in der Nähe?',['Nein','Ja'],m),
+ C('kondensat','Kondensat ableiten',['Versickern im Kiesbett','Anschluss an Abfluss','Unklar'],{...m,h:'Es fallen viele Liter am Tag an. Muss frostfrei abfließen.'}),
+ N('graben','Länge Graben bis Hauswand','m'),C('kran','Anlieferung',['Mit Sackkarre möglich','Kran nötig','Unklar'],m),
+ P('durchaussen','Wanddurchführung von außen',m),A('aussentxt','Hindernisse, Leitungen im Boden, Bäume')],live:'schall'},
+{id:'ende',z:'Abschluss',n:'Prüfen und Bericht',f:[A('notiz','Notizen und Absprachen mit dem Kunden'),T('naechste','Nächster Schritt',{h:'z. B. Angebot bis Freitag schicken'})],end:1}];
+const PACK=['Handy geladen, Seite schon geöffnet','Zollstock und Laser-Messgerät','Taschenlampe','Anlege-Thermometer','Messschieber für Rohre','Kleiner Spiegel für Typenschilder','Glas für die Wasserprobe','Überschuhe'];
+
+/* ---------- Speicher ---------- */
+let recs={},cur=null,step=0,view='home',idb=null,canSave=true,db=null,assets=null,dl=null,ready=false,cloud='wait',nag=null;
+const urls={},mem={};
+const rq=r=>new Promise((a,b)=>{r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error)});
+async function openDb(){try{const r=indexedDB.open('wpcheck',1);r.onupgradeneeded=()=>{r.result.createObjectStore('c',{keyPath:'id'});r.result.createObjectStore('ph')};idb=await rq(r);for(const c of await rq(idb.transaction('c').objectStore('c').getAll()))recs[c.id]=c}catch(e){canSave=false}}
+const put=async(s,v,k)=>{if(!idb)throw 0;const tx=idb.transaction(s,'readwrite');k===undefined?tx.objectStore(s).put(v):tx.objectStore(s).put(v,k);await new Promise((a,b)=>{tx.oncomplete=a;tx.onerror=tx.onabort=()=>b(tx.error)})};
+const drop=async k=>{delete mem[k];if(urls[k]){URL.revokeObjectURL(urls[k]);delete urls[k]}try{const tx=idb.transaction('ph','readwrite');tx.objectStore('ph').delete(k)}catch(e){}};
+const blob=async k=>mem[k]||(idb?rq(idb.transaction('ph').objectStore('ph').get(k)).catch(()=>null):null);
+const save=c=>put('c',structuredClone(c)).then(()=>{canSave=true;stat()},()=>{canSave=false;stat()});
+let timer;function touch(c){c.t=Math.max(Date.now(),(c.t||0)+1);save(c);stat();clearTimeout(timer);timer=setTimeout(sync,1500)}
+const G=k=>cur.f[k]?.v;
+function setv(k,v){cur.f[k]={v,t:Math.max(Date.now(),(cur.f[k]?.t||0)+1)};touch(cur)}
+
+/* Zusammenführen: je Feld gewinnt die neuere Eingabe. Gibt true, wenn a mehr weiß als b */
+function merge(a,b){let more=false;
+ if(b.del&&!a.del)Object.assign(a,{del:b.del,f:{},p:b.p||{}});
+ if(a.del){if(!b.del)more=true;for(const i in b.p||{})if(!a.p[i]?.x)a.p[i]={...b.p[i],d:1};a.f={};return more}
+ for(const k in b.f||{})if(!a.f[k]||b.f[k].t>a.f[k].t)a.f[k]={...b.f[k]};
+ for(const k in a.f)if(!b.f?.[k]||a.f[k].t>b.f[k].t)more=true;
+ for(const i in b.p||{}){const x=a.p[i],y=b.p[i];if(!x)a.p[i]={...y};else{if(y.a&&!x.a)x.a=y.a;if(y.d)x.d=1;if(y.x)x.x=1}}
+ for(const i in a.p){const x=a.p[i],y=b.p?.[i];if(!y||(x.a&&!y.a)||(x.d&&!y.d)||(x.x&&!y.x))more=true}
+ a.t=Math.max(a.t||0,b.t||0);return more}
+let busy=false,again=false;
+async function sync(){if(!db||!ready)return;if(busy){again=true;return}busy=true;let bad=null;
+ for(const c of Object.values(recs)){if(c.t===c._s)continue;let wait=false;
+  for(const i in c.p){const p=c.p[i];try{
+   if(p.d&&p.a&&!p.x&&assets){await assets.delete(p.a);p.x=1;c.t++}
+   else if(!p.d&&!p.a&&assets){const b=await blob(i);if(b){const r=await assets.upload(b);p.a=r.id;c.t++;}}
+  }catch(e){wait=true;bad=e}}
+  const t=c.t,{_s,...body}=structuredClone(c);
+  try{await db.doc('checks/'+c.id).set(body);if(!wait)c._s=t;save(c)}catch(e){bad=e}}
+ busy=false;cloud=bad?(bad.code=='quota_exceeded'?'full':'retry'):'ok';stat();
+ if(again){again=false;sync()}}
+function stat(){const e=$('stat');if(!e||(!cur&&!Object.values(recs).some(c=>!c.del)&&canSave))return;const local=canSave?'Auf diesem Gerät gespeichert':'Achtung: Dieses Gerät kann nicht dauerhaft speichern';
+ const pend=cur&&cur.t!==cur._s;
+ e.textContent=cloud=='full'?local+'. Online-Speicher voll: alte Besichtigungen löschen.':cloud=='off'?local+'. Keine Online-Sicherung möglich.':cloud=='ok'&&!pend?'Gespeichert und online gesichert.':cloud=='ok'?local+', Online-Sicherung läuft …':local+'. Online-Sicherung folgt, sobald Verbindung besteht.'}
+async function cloudStart(){const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+ use('downloads').then(x=>{dl=x;const b=$('pdf');if(b)b.hidden=!dl});
+ [db,assets]=await Promise.all([use('db'),use('assets')]);
+ if(!db){cloud='off';stat();return}
+ db.collection('checks').onSnapshot(s=>{let ch=false;
+  for(const d of s.docs){const r=structuredClone(d.data());if(!r||!r.f)continue;r.id=d.id;r.p=r.p||{};const c=recs[d.id];
+   if(!c){r._s=r.t;recs[d.id]=r;save(r);ch=true}
+   else{const old=JSON.stringify([c.f,c.p,c.del]),syn=c._s===c.t,more=merge(c,r);if(old!==JSON.stringify([c.f,c.p,c.del])){ch=true;save(c)}
+    if(more){if(c._s===c.t)c._s=0}else if(syn||!more){const w=Object.keys(c.p).some(i=>(!c.p[i].a&&!c.p[i].d)||(c.p[i].d&&c.p[i].a&&!c.p[i].x));if(!w)c._s=c.t}}}
+  if(!s.metadata.fromCache){if(!ready){ready=true;cloud='ok';sync()}}
+  if(ch&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'')&&!$('dlg').open){if(cur?.del)view='home';render(true)}stat()},
+  ()=>{db=null;cloud='off';stat()})}
+addEventListener('online',()=>sync());setInterval(()=>{if(cloud=='retry')sync()},30000);
+
+/* ---------- Auswertung ---------- */
+const rooms=c=>Object.keys(c.f).filter(k=>/^r:[^:]+:_$/.test(k)&&c.f[k].v).sort((a,b)=>c.f[a].v-c.f[b].v).map(k=>k.split(':')[1]);
+const getter=(c,pre='')=>k=>c.f[pre+k]?.v??(pre?'':undefined);
+const pics=(c,slot)=>Object.keys(c.p).filter(i=>c.p[i].s==slot&&!c.p[i].d).sort((a,b)=>c.p[a].n-c.p[b].n);
+const vis=(fl,g)=>!fl.if||fl.if(g);
+const filled=(c,fl,pre)=>{if(fl.t=='photo')return pics(c,pre+fl.k).length>0;const v=c.f[pre+fl.k]?.v;return Array.isArray(v)?v.length>0:v!=null&&String(v).trim()!==''};
+function missing(c,s){const out=[],go=(fs,pre,pl)=>{const g=getter(c,pre);for(const fl of fs)if(fl.m&&vis(fl,g)&&!filled(c,fl,pre)&&!c.f['na:'+pre+fl.k]?.v)out.push({k:pre+fl.k,l:pl+fl.l,ph:fl.t=='photo'})};
+ go(s.f,'','');if(s.rooms){const rs=rooms(c);if(!rs.length)out.push({k:'addroom',l:'Mindestens einen Raum aufnehmen'});rs.forEach((r,i)=>go(ROOM,'r:'+r+':',(c.f['r:'+r+':name']?.v||'Raum '+(i+1))+': '))}return out}
+function load(c){const g=getter(c),vs=['v1','v2','v3'].map(k=>num(g(k))).filter(x=>x>0);if(!vs.length||!g('traeger'))return null;
+ const v=vs.reduce((a,b)=>a+b)/vs.length,tr=g('traeger'),u=unit(g);
+ const hi=tr=='Erdgas'?(u=='m³'?10:1/1.11):({'Heizöl':10,'Flüssiggas':6.6,Pellets:4.8,Scheitholz:1500})[tr]||1;
+ const eta=tr=='Fernwärme'||tr=='Strom'?1:({Konstanttemperatur:.7,Niedertemperatur:.85,Brennwert:.95})[g('kart')]||.8;
+ const pers=num(g('pers'));if(g('wwdrin')=='Ja'&&!pers)return{need:'Trage noch die Personenzahl ein (Schritt Gebäude), dann wird die Heizlast geschätzt.'};
+ const ww=g('wwdrin')=='Ja'?pers*800:0,holz=has(g('zusatz'),'Kaminofen')?(num(g('holz'))||0)*1500*.7:0;
+ const q=v*hi*eta-ww+holz;if(q<=0)return{need:'Der Verbrauch passt nicht zur Personenzahl. Bitte Zahl und Einheit prüfen.'};
+ const fl=num(g('flaeche'));return{kw:q/2000,lo:q/2200,up:q/1800,q,eta,ww,holz,wm:fl?q/2000*1000/fl:null}}
+function noise(c){const g=getter(c),lw=num(g('lw')),d=num(g('nb')),k={'Frei stehend':3,'An einer Wand':6,'In einer Ecke':9}[g('lage')];if(!lw||!d||!k)return null;
+ return{lp:lw-20*Math.log10(d)-11+k,lim:{'Reines Wohngebiet':35,'Allgemeines Wohngebiet':40,'Mischgebiet / Dorfgebiet':45,'Gewerbegebiet':50}[g('gebiet')]}}
+function hints(c){const g=getter(c),o=[],n=k=>num(g(k)),add=(x,t)=>x&&o.push(t),L=load(c),y=n('bj'),ky=n('kbj'),z=(g('zone')||[]).filter(x=>x!='Nichts davon'),no=noise(c);
+ add(g('auftrag')=='Ja','Auftrag schon erteilt oder begonnen: Förderung ist gefährdet. Vor allem anderen klären.');
+ add(g('dsgvo')=='Nein','Kunde ist mit Fotos und Speicherung nicht einverstanden. Fotos löschen und nur auf Papier notieren.');
+ add(['Mieter','Eigentümergemeinschaft'].includes(g('rolle')),'Zustimmung des Eigentümers oder der Eigentümergemeinschaft nötig.');
+ add(g('denkmal')=='Ja','Denkmalschutz oder Satzung: Aufstellort vorher mit der Behörde klären.');
+ add(g('laeuft')=='Nein, Ausfall','Heizung ausgefallen: Übergangslösung anbieten, zum Beispiel eine mobile Heizung.');
+ add(L?.wm&&(L.wm<25||L.wm>160),'Heizlast pro m² ist ungewöhnlich. Verbrauch, Einheit und Wohnfläche noch einmal prüfen.');
+ add(g('teilbeheizt')&&g('teilbeheizt')!='Ja','Einige Räume bleiben kalt: Der wahre Wärmebedarf ist höher als der Verbrauch zeigt.');
+ add(has(g('zusatz'),'Solarthermie'),'Solarthermie senkt den Verbrauch. Die geschätzte Heizlast ist eher zu niedrig.');
+ add(g('sanplan'),'Sanierung geplant: Mit dem Kunden klären, ob vor oder nach der Dämmung ausgelegt wird.');
+ add(g('asbest')&&g('asbest')!='Nein'||(ky&&ky<1994)||(y&&y<1994&&!g('asbest')),'Asbest möglich (Bauteile vor Ende 1993). Vor der Demontage prüfen lassen.');
+ add(g('tank'),'Öltank: Entsorgung und Stilllegung durch einen Fachbetrieb ins Angebot aufnehmen.');
+ add(/^Ja/.test(g('gasrest')||''),'Gas wird noch gebraucht: Anschluss bleibt bestehen oder der Kunde stellt um.');
+ add(['Einrohr','Gemischt'].includes(g('rohr')),'Einrohrsystem: Volumenstrom und Temperaturspreizung genau nachrechnen.');
+ add(g('dicht')&&g('dicht')!='Ja','Fußbodenheizung vielleicht nicht sauerstoffdicht: Systemtrennung mit Wärmetauscher einplanen.');
+ add(g('wasser')=='Dunkel / schlammig','Heizungswasser verschmutzt: Anlage spülen und Schlammabscheider einplanen.');
+ add(Math.max(n('vlkalt')||0,n('vl')||0)>55,'Vorlauf über 55 °C: Heizkörper raumweise nachrechnen und zu kleine tauschen.');
+ add(g('kaltraum')=='Ja','Räume werden nicht warm: Heizflächen dort vergrößern.');
+ const nv=rooms(c).filter(r=>c.f['r:'+r+':ventil']?.v=='Nicht voreinstellbar').length;add(nv,(nv==1?'In einem Raum ist das Ventil':'In '+nv+' Räumen sind die Ventile')+' nicht voreinstellbar: Tausch für den hydraulischen Abgleich einplanen.');
+ add(n('tuer')&&n('tuer')<75,'Transportweg unter 75 cm: Gerätemaße mit und ohne Verpackung vergleichen.');
+ add(n('rih')&&n('rih')<205,'Niedrige Decke: Höhe von Inneneinheit und Speicher plus Kippmaß prüfen.');
+ add(/Hebe/.test(g('abfluss')||''),'Kein Abfluss: Hebeanlage für Kondensat und Sicherheitsventil einplanen.');
+ add(g('zplatz')=='Nein'||g('platz')=='Nein'||g('sls')=='Nein','Zählerschrank passt so vermutlich nicht: Umbau durch die Elektrofachkraft anbieten lassen.');
+ add(z.length,'Im Schutzbereich: '+z.join(', ')+'. Für Propan-Geräte den Platz verlegen oder die Herstellerangaben prüfen.');
+ add(n('grenze')!=null&&n('grenze')<3,'Weniger als 3 m zur Grenze: Abstandsregel des Bundeslandes prüfen.');
+ add(no&&no.lim&&no.lp>no.lim-6,'Schall am Nachbarfenster ist knapp oder zu hoch: anderer Platz oder leiseres Gerät.');
+ add(g('kondensat')=='Unklar','Kondensatablauf noch klären.');
+ add(g('lan')=='Kein Empfang','Kein Internet am Aufstellort: Netzwerkkabel mit einplanen.');
+ return o}
+function live(kind){if(kind=='last'||kind=='all'){const L=load(cur);if(!L)return kind=='all'?'<p class="hint">Für die Schätzung fehlen Energieträger und Verbrauch.</p>':'<div class="note">Sobald Energieträger und Verbrauch drinstehen, erscheint hier die geschätzte Heizlast.</div>';
+  if(L.need)return'<div class="note">'+L.need+'</div>';
+  return`<div class="note"><b>Geschätzte Heizlast</b><div class="big">${de(L.lo,1)} bis ${de(L.up,1)} kW</div><p class="hint" style="margin:8px 0 0">${L.wm?'Etwa '+de(L.wm)+' W pro m². ':''}Aus ${de(L.q)} kWh Heizwärme bei 1.800 bis 2.200 Vollbenutzungsstunden, Kesselwirkungsgrad ${de(L.eta*100)} %${L.ww?', Warmwasser mit 800 kWh pro Person abgezogen':''}. Nur ein Überschlag. Für die Auslegung brauchst du die Heizlastberechnung nach DIN EN 12831.</p></div>`}
+ if(kind=='schall'){const s=noise(cur);if(!s)return'<div class="note">Mit Schallleistung, Abstand, Lage und Gebiet wird hier der Schall am Nachbarfenster geschätzt.</div>';
+  return`<div class="note ${s.lim&&s.lp>s.lim-6?'warn':''}"><b>Schall am Nachbarfenster</b><div class="big">${de(s.lp)} dB(A)</div><p class="hint" style="margin:8px 0 0">${s.lim?'Richtwert der TA Lärm nachts: '+s.lim+' dB(A). Ziel sind '+(s.lim-6)+' dB(A) oder weniger, dann zählt das Gerät normalerweise nicht als zusätzliche Belastung. ':''}Überschlag ohne Zuschlag für Brummtöne. Für das Angebot den Schallrechner des Bundesverbands Wärmepumpe nutzen.</p></div>`}
+ if(kind=='foerder')return'<div class="note"><b>Reihenfolge bei der KfW-Förderung</b><ul><li>Vertrag mit aufschiebender oder auflösender Bedingung schließen</li><li>Bestätigung zum Antrag (BzA) erstellen</li><li>Der Kunde stellt den Antrag bei der KfW</li><li>Erst nach der Zusage anfangen</li></ul><p class="hint" style="margin:8px 0 0">Die Fördersätze wurden im Juli 2026 gesenkt, weitere Änderungen ab Februar 2027 sind angekündigt. Vor jedem Angebot prüfen: <a href="https://www.kfw.de/458" target="_blank" rel="noopener">kfw.de/458</a></p></div>';return''}
+
+/* ---------- Anzeige ---------- */
+const HOUSE=`<svg viewBox="0 0 720 372" role="img" aria-label="Hausschnitt mit dem Rundgang: Küchentisch, Heizungskeller, Räume, draußen"><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M0 238H720V372H0Z" fill="#083f78"/><path d="M190 112L360 18L530 112Z" fill="#083f78"/><path d="M206 108H514V238H206Z" fill="#fff"/><path d="M206 238H514V356H206Z" fill="#cfe0f0"/>
+<path d="M206 170H514M360 108V170M206 238H514" stroke="#083f78" stroke-width="5"/><path d="M178 118L360 18L542 118" stroke="#fff" stroke-width="10"/>
+<path d="M440 292H476V200H498M476 142H498M476 200V142" stroke="#d62818" stroke-width="6"/><path d="M440 312H488V214H498M488 214V156H498" stroke="#3b8ad8" stroke-width="6"/><path d="M590 208H556V290H440" stroke="#d62818" stroke-width="6"/><path d="M590 222H568V314H440" stroke="#3b8ad8" stroke-width="6"/>
+<g fill="#fff" stroke="#14202c" stroke-width="3"><path d="M386 132H466V160H386ZM386 190H466V220H386Z"/><path d="M402 132V160M418 132V160M434 132V160M450 132V160M402 190V220M418 190V220M434 190V220M450 190V220"/><rect x="374" y="256" width="66" height="92" rx="5"/><rect x="590" y="176" width="104" height="62" rx="5"/><circle cx="630" cy="207" r="23"/><path d="M630 207L630 188M630 207L647 216M630 207L613 216M668 190V224M680 190V224"/></g>
+<path d="M466 146H476M466 156H488M466 204H476M466 214H488" stroke="#d62818" stroke-width="4"/>
+<path d="M226 204H318M238 204V236M306 204V236M336 236V212H352V236" stroke="#14202c" stroke-width="5"/><path d="M262 202V190H282V202Z" fill="#d62818"/></g>
+<g font-family="Barlow Semi Condensed,Arial,sans-serif" font-weight="700" font-size="25"><text x="12" y="210" fill="#fff">1 Küchentisch</text><text x="220" y="306" fill="#083f78">2 Keller</text><text x="222" y="150" fill="#083f78">3 Räume</text><text x="590" y="160" fill="#fff">4 Draußen</text></g></svg>`;
+const total=c=>S.reduce((a,s)=>a+missing(c,s).length,0);
+function home(){const l=Object.values(recs).filter(c=>!c.del).sort((a,b)=>b.t-a.t);
+ return`<div class="top home"><div class="wrap"><h1>Wärmepumpen-Check</h1><p>Führt dich in vier Stationen durch die Besichtigung und zeigt am Ende, was noch fehlt.</p><button class="main" id="new">Neue Besichtigung starten</button>${HOUSE}</div></div>
+ <div class="wrap"><section class="sec"><h2>Deine Besichtigungen</h2>${l.length?l.map(c=>{const o=total(c);return`<div class="item"><button data-open="${esc(c.id)}">${esc(c.f.name?.v||'Ohne Namen')}<small>${esc([c.f.ort?.v,c.f.datum?.v?.split('-').reverse().join('.')].filter(Boolean).join(', '))}${c.f.ort?.v||c.f.datum?.v?' · ':''}${o?o+' Pflichtpunkte offen':'vollständig'}</small></button><button class="flat danger" data-del="${esc(c.id)}">Löschen</button></div>`}).join(''):'<p>Noch keine. Starte die erste Besichtigung, alles wird beim Tippen sofort gespeichert.</p>'}<p id="stat"></p></section>
+ <section class="sec" style="padding-top:0"><h2>Vor der Abfahrt einpacken</h2><ul class="pack">${PACK.map(x=>`<li>${x}</li>`).join('')}</ul></section></div>`}
+function field(fl,pre=''){const k=pre+fl.k,g=getter(cur,pre);if(!vis(fl,g))return'';const v=cur.f[k]?.v,na=cur.f['na:'+k]?.v,id='f-'+k,e=esc,u=typeof fl.u=='function'?fl.u(g):fl.u;let b='';
+ if(fl.t=='one'||fl.t=='many')b=`<div class="opts" role="group" aria-labelledby="l-${e(id)}">${fl.o.map((o,i)=>`<button type="button" id="${e(id)}-${i}" data-${fl.t}="${e(k)}" data-v="${e(o)}" aria-pressed="${fl.t=='one'?v===o:has(v,o)}">${e(o)}</button>`).join('')}</div>`;
+ else if(fl.t=='photo')b=`<div class="ph">${pics(cur,k).map((i,n)=>`<button type="button" class="t" data-pic="${e(i)}"><img data-src="${e(i)}" alt="${e(fl.l)} ${n+1}"></button>`).join('')}</div><div class="acts"><button type="button" class="cam" data-shoot="${e(k)}">Foto aufnehmen</button><button type="button" data-gal="${e(k)}">Aus Galerie</button></div>`;
+ else if(fl.t=='area')b=`<textarea id="${e(id)}" data-k="${e(k)}">${e(v)}</textarea>`;
+ else b=`<div class="in ${fl.t}"><input id="${e(id)}" data-k="${e(k)}" value="${e(v)}" autocomplete="off" ${fl.t=='date'?'type="date"':fl.t=='num'?'inputmode="decimal"':fl.im?`inputmode="${fl.im}"`:''}>${u?`<span>${e(u)}</span>`:''}</div>`;
+ const lab=/one|many|photo/.test(fl.t)?`<span class="lab ${fl.m?'must':''}" id="l-${e(id)}">${e(fl.l)}</span>`:`<label class="${fl.m?'must':''}" for="${e(id)}">${e(fl.l)}</label>`;
+ return`<div class="f" id="w-${e(k)}" tabindex="-1"><div class="hd">${lab}${fl.m?`<button type="button" class="na" id="na-${e(k)}" data-na="${e(k)}" aria-pressed="${!!na}">Entfällt</button>`:''}</div>${fl.h?`<p class="hint">${e(fl.h)}</p>`:''}${b}</div>`}
+const roomHtml=()=>rooms(cur).map((r,i)=>`<section class="room"><div class="hd"><h3>${esc(cur.f['r:'+r+':name']?.v||'Raum '+(i+1))}</h3><button type="button" class="flat danger" data-rdel="${r}">Entfernen</button></div>${ROOM.map(x=>field(x,'r:'+r+':')).join('')}<div class="acts"><button type="button" data-rdup="${r}">Als neuen Raum kopieren</button></div></section>`).join('')+'<div class="acts" style="margin-top:16px"><button type="button" class="cam" id="w-addroom" data-radd="1">Raum hinzufügen</button></div>';
+function endHtml(){const h=hints(cur),g=S.map((s,i)=>[s,i,missing(cur,s)]).filter(x=>x[2].length),n=g.reduce((a,x)=>a+x[2].length,0);
+ return`<section class="sec"><h2>${n?n+(n==1?' Pflichtpunkt ist':' Pflichtpunkte sind')+' noch offen':'Alles aufgenommen'}</h2>${n?`<p class="hint">Antippen, um direkt hinzuspringen. Am besten erledigen, solange du noch vor Ort bist.</p><ul class="miss">${g.map(([s,i,l])=>l.map(x=>`<li><button type="button" data-jump="${i}" data-to="${esc(x.k)}">${x.ph?'Foto: ':''}${esc(x.l)}<small>${s.n}</small></button></li>`).join('')).join('')}</ul>`:'<p>Du kannst die Baustelle verlassen und das Angebot vorbereiten.</p>'}</section>
+ <section><h2>Heizlast</h2>${live('all')}</section><section class="sec"><h2>Das solltest du beachten</h2>${h.length?'<ul>'+h.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'<p>Aus den bisherigen Angaben ergibt sich nichts Auffälliges.</p>'}</section>
+ ${S[S.length-1].f.map(x=>field(x)).join('')}<section class="sec"><h2>Bericht</h2><div class="acts"><button type="button" class="main" id="pdf" ${dl?'':'hidden'}>PDF mit Fotos speichern</button><button type="button" id="copy">Als Text kopieren</button></div></section>`}
+function stepHtml(){const s=S[step];return`<div class="top"><div class="wrap bar"><div class="row"><button id="homeb">Übersicht</button><button id="list">Alle Schritte</button></div><h1>${s.n}</h1><p>${s.z}, Schritt ${step+1} von ${S.length}</p><div class="pipe" aria-hidden="true"></div></div></div>
+ <div class="wrap"><p id="stat"></p><form autocomplete="off">${s.info?`<div class="note">${s.info}</div>`:''}${s.end?endHtml():s.f.map(x=>field(x)).join('')}${s.rooms?roomHtml():''}<div id="live">${s.live?live(s.live):''}</div><div id="nag"></div></form></div>
+ <div class="foot"><div class="wrap">${step?'<button id="back">Zurück</button>':''}<button class="main" id="next">${s.end?'Fertig':'Weiter'}</button></div></div>`}
+function pipe(){const e=document.querySelector('.pipe');if(e)e.innerHTML=S.slice(0,-1).map((s,i)=>{const o=missing(cur,s).length;return`<i class="${o?(i<step?'o':''):'d'} ${i==step?'n':''}"></i>`}).join('')}
+function drawNag(){const e=$('nag');if(!e)return;const l=nag===step?missing(cur,S[step]):[];e.innerHTML=l.length?`<div class="note warn"><b>Hier fehlt noch etwas</b><ul>${l.map(x=>`<li>${x.ph?'Foto: ':''}${esc(x.l)}</li>`).join('')}</ul><p style="margin-top:8px">Noch einmal auf „Weiter“ tippen, um es später zu ergänzen.</p></div>`:''}
+async function thumbs(root=document){for(const im of root.querySelectorAll('img[data-src]')){im.src=await src(im.dataset.src)||'';im.removeAttribute('data-src')}}
+async function src(i){if(urls[i])return urls[i];const b=await blob(i);if(b)return urls[i]=URL.createObjectURL(b);const a=cur?.p[i]?.a;return a?'/_blob/'+encodeURIComponent(a):null}
+function render(keep){const y=scrollY,a=document.activeElement?.id;if(view!='home'&&!cur)view='home';$('app').innerHTML=view=='home'?home():stepHtml();stat();if(view!='home'){pipe();drawNag();thumbs()}
+ if(keep){scrollTo(0,y);if(a)$(a)?.focus({preventScroll:true})}else scrollTo(0,0);hot()}
+const hot=()=>{try{window.claude?.hot?.snapshot(()=>({view,step,id:cur?.id,y:scrollY}))}catch(e){}};
+function go(n){step=n;nag=null;render()}
+let tt;const toast=x=>{$('toast').textContent=x;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',5000)};
+function jump(i,k){go(i);const e=$('w-'+k);if(e){e.scrollIntoView({block:'center'});(e.querySelector('input,textarea')||e).focus({preventScroll:true})}}
+function ask(t,x,yes,fn){const d=$('dlg');d.innerHTML=`<h2>${esc(t)}</h2><p style="margin:10px 0 16px">${esc(x)}</p><div class="acts"><button id="dno">Abbrechen</button><button class="danger" id="dyes">${esc(yes)}</button></div>`;d.showModal();$('dno').onclick=()=>d.close();$('dyes').onclick=()=>{d.close();fn()}}
+
+/* ---------- Fotos ---------- */
+let slot=null;
+async function shrink(file){const u=URL.createObjectURL(file);try{const im=new Image();im.src=u;await im.decode();const s=Math.min(1,2000/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return await new Promise((a,b)=>c.toBlob(x=>x?a(x):b(0),'image/jpeg',.82))}finally{URL.revokeObjectURL(u)}}
+async function addPics(files,k){const c=cur;for(const f of files){let b;try{b=await shrink(f)}catch(e){toast('Dieses Bild konnte nicht gelesen werden. Bitte noch einmal fotografieren.');continue}
+  const i=uid();mem[i]=b;try{await put('ph',b,i);delete mem[i]}catch(e){toast('Speicher auf dem Gerät ist voll oder gesperrt. Das Foto geht verloren, wenn du die Seite vor der Online-Sicherung schließt.')}
+  c.p[i]={s:k,n:Date.now()};touch(c)}
+ if(view!='home')render(true)}
+for(const i of['cam','gal'])$(i).addEventListener('change',e=>{const l=[...e.target.files];e.target.value='';if(l.length&&slot)addPics(l,slot)});
+async function showPic(i){const d=$('dlg');d.innerHTML='<h2>Foto prüfen</h2><p class="hint">Scharf und alles lesbar?</p><img alt="Foto in groß"><div class="acts"><button class="danger" id="pdel">Foto löschen</button><button class="main" id="pok">Passt</button></div>';d.querySelector('img').src=await src(i)||'';d.showModal();$('pok').onclick=()=>d.close();$('pdel').onclick=()=>{d.close();cur.p[i].d=1;drop(i);touch(cur);render(true)}}
+
+/* ---------- Bericht ---------- */
+const val=(c,fl,pre)=>{const v=c.f[pre+fl.k]?.v;if(!filled(c,fl,pre))return c.f['na:'+pre+fl.k]?.v?'entfällt':'';const u=typeof fl.u=='function'?fl.u(getter(c,pre)):fl.u;return(Array.isArray(v)?v.join(', '):fl.t=='date'?String(v).split('-').reverse().join('.'):String(v))+(u?' '+u:'')};
+function report(c){const out=[],rows=(fs,pre)=>{const g=getter(c,pre);return fs.filter(x=>x.t!='photo'&&vis(x,g)).map(x=>[x.l,val(c,x,pre)]).filter(x=>x[1])};
+ for(const s of S){out.push([s.n,rows(s.f,'')]);if(s.rooms)rooms(c).forEach((r,i)=>out.push([c.f['r:'+r+':name']?.v||'Raum '+(i+1),rows(ROOM,'r:'+r+':').filter(x=>x[0]!='Raum')]))}
+ const L=load(c),N=noise(c);const e=[];if(L?.kw)e.push(['Heizlast, Überschlag',de(L.lo,1)+' bis '+de(L.up,1)+' kW (ersetzt keine Berechnung nach DIN EN 12831)']);if(N)e.push(['Schall am Nachbarfenster, Überschlag',de(N.lp)+' dB(A)']);if(e.length)out.push(['Auswertung',e]);
+ return out.filter(x=>x[1].length)}
+const openList=c=>S.flatMap(s=>missing(c,s).map(x=>s.n+': '+(x.ph?'Foto ':'')+x.l));
+const asText=c=>['Wärmepumpen-Check',...report(c).map(([t,r])=>'\n'+t+'\n'+r.map(x=>x[0]+': '+x[1]).join('\n')),hints(c).length?'\nZu beachten\n'+hints(c).map(x=>'- '+x).join('\n'):'',openList(c).length?'\nNoch offen\n'+openList(c).map(x=>'- '+x).join('\n'):''].filter(Boolean).join('\n');
+async function pdf(c){const d=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),X=18,W=174;let y=20,failed=0;const cl=s=>String(s).replace(/[„“]/g,'"').replace(/[^\x09\x0a\x20-\x7e\u00a0-\u00ff€–]/g,'?');
+ const need=h=>{if(y+h>282){d.addPage();y=20}},H=t=>{need(20);y+=5;d.setFont('helvetica','bold').setFontSize(14).setTextColor(11,87,164).text(cl(t),X,y);y+=2;d.setDrawColor(11,87,164).line(X,y,X+W,y);y+=6;d.setTextColor(20,32,44)};
+ d.setFont('helvetica','bold').setFontSize(22).setTextColor(20,32,44).text(cl('Wärmepumpen-Check'),X,y);y+=5;
+ const list=a=>{d.setFont('helvetica','normal').setFontSize(10);for(const x of a){const l=d.splitTextToSize(cl('- '+x),W);need(l.length*4.6+1);d.text(l,X,y);y+=l.length*4.6+1}};
+ for(const[t,r]of report(c)){H(t);d.setFontSize(10);for(const[a,b]of r){d.setFont('helvetica','bold');const l1=d.splitTextToSize(cl(a),66);d.setFont('helvetica','normal');const l2=d.splitTextToSize(cl(b),W-70),h=Math.max(l1.length,l2.length)*4.6+1.4;need(h);d.setFont('helvetica','bold').text(l1,X,y);d.setFont('helvetica','normal').text(l2,X+70,y);y+=h}}
+ if(hints(c).length){H('Zu beachten');list(hints(c))}if(openList(c).length){H('Noch offen');list(openList(c))}
+ const ph=[];const col=(fs,pre,n)=>fs.filter(f=>f.t=='photo').forEach(f=>pics(c,pre+f.k).forEach(i=>ph.push([n+f.l,i])));
+ for(const s of S){col(s.f,'','');if(s.rooms)rooms(c).forEach((r,i)=>col(ROOM,'r:'+r+':',(c.f['r:'+r+':name']?.v||'Raum '+(i+1))+': '))}
+ if(ph.length){d.addPage();y=16;H('Fotos');let k=0;for(const[t,i]of ph){if(k%2==0)need(98);const x=X+(k%2)*89;try{const im=new Image();im.src=await src(i);await im.decode();const s=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),cv=document.createElement('canvas');cv.width=im.naturalWidth*s;cv.height=im.naturalHeight*s;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);const z=Math.min(85/cv.width,84/cv.height);d.addImage(cv.toDataURL('image/jpeg',.8),'JPEG',x,y,cv.width*z,cv.height*z)}catch(e){failed++;d.setFontSize(10).text('Foto nicht geladen',x,y+10)}
+  d.setFont('helvetica','normal').setFontSize(9).text(d.splitTextToSize(cl(t),85).slice(0,2),x,y+89);if(k%2==1)y+=98;k++}}
+ return{b:d.output('blob'),failed}}
+
+/* ---------- Bedienung ---------- */
+$('app').addEventListener('submit',e=>e.preventDefault());
+let had=null;
+$('app').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;setv(k,e.target.value);const s=S[step];if(s.live)$('live').innerHTML=live(s.live);pipe();drawNag()});
+$('app').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id=='new'){const id=uid();cur=recs[id]={id,t:0,f:{datum:{v:today(),t:Date.now()}},p:{}};touch(cur);view='step';go(0)}
+ else if(d.open){cur=recs[d.open];view='step';const i=S.findIndex(s=>missing(cur,s).length);go(i<0?S.length-1:i)}
+ else if(d.del){const c=recs[d.del];ask('Besichtigung löschen?',(c.f.name?.v||'Ohne Namen')+' mit allen Fotos. Das lässt sich nicht rückgängig machen.','Endgültig löschen',()=>{for(const i in c.p){c.p[i].d=1;drop(i)}c.del=Date.now();c.f={};touch(c);render(true)})}
+ else if(b.id=='homeb'){view='home';cur=null;render()}
+ else if(b.id=='list'){let z='';const g=$('dlg');g.innerHTML='<h2>Alle Schritte</h2><div class="steps">'+S.map((s,i)=>{const o=missing(cur,s).length,h=z!=s.z?`<p class="z">${z=s.z}</p>`:'';return h+`<button data-s="${i}" ${i==step?'aria-current="step"':''}><span>${s.n}</span>${s.end?'':`<b class="${o?'':'ok'}">${o?o+' offen':'fertig'}</b>`}</button>`}).join('')+'</div>';g.showModal();g.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{g.close();go(+x.dataset.s)})}
+ else if(b.id=='back')go(step-1);
+ else if(b.id=='next'){if(S[step].end){view='home';cur=null;return render()}if(missing(cur,S[step]).length&&nag!==step){nag=step;drawNag();$('nag').scrollIntoView({block:'end'});scrollBy(0,90)}else go(step+1)}
+ else if(d.one){setv(d.one,G(d.one)===d.v?'':d.v);render(true)}
+ else if(d.many){const none=/^(Nichts|Keine|Unbekannt)/,o=G(d.many)||[];setv(d.many,o.includes(d.v)?o.filter(x=>x!=d.v):none.test(d.v)?[d.v]:[...o.filter(x=>!none.test(x)),d.v]);render(true)}
+ else if(d.na){setv('na:'+d.na,G('na:'+d.na)?0:1);render(true)}
+ else if(d.shoot){slot=d.shoot;$('cam').click()}else if(d.gal){slot=d.gal;$('gal').click()}
+ else if(d.pic)showPic(d.pic);
+ else if(d.jump)jump(+d.jump,d.to);
+ else if(d.radd||d.rdup){const id=uid();if(d.rdup)for(const x of ROOM)if(!['name','foto','notiz'].includes(x.k)&&G('r:'+d.rdup+':'+x.k)!=null)setv('r:'+id+':'+x.k,G('r:'+d.rdup+':'+x.k));setv('r:'+id+':_',Date.now());render(true);const f=$('f-r:'+id+':name');f.scrollIntoView({block:'center'});f.focus({preventScroll:true})}
+ else if(d.rdel)ask('Raum entfernen?',(G('r:'+d.rdel+':name')||'Dieser Raum')+' wird mit seinen Fotos entfernt.','Entfernen',()=>{for(const i in cur.p)if(cur.p[i].s.startsWith('r:'+d.rdel+':')){cur.p[i].d=1;drop(i)}setv('r:'+d.rdel+':_',0);render(true)});
+ else if(b.id=='copy'){try{await navigator.clipboard.writeText(asText(cur));toast('Text kopiert.')}catch(x){const g=$('dlg');g.innerHTML='<h2>Text markieren und kopieren</h2><textarea id="ctext" style="height:50vh;margin:12px 0"></textarea><button id="cclose">Schließen</button>';$('ctext').value=asText(cur);g.showModal();$('ctext').select();$('cclose').onclick=()=>g.close()}}
+ else if(b.id=='pdf'){if(!window.jspdf)return toast('Das PDF braucht einmal Internet. Seite mit Empfang neu öffnen, deine Daten bleiben erhalten.');b.disabled=true;b.textContent='PDF wird erstellt …';
+  try{const r=await pdf(cur);await dl.save({filename:('WP-Check '+(G('name')||'Besichtigung')+' '+(G('datum')||today())).replace(/[^\wäöüÄÖÜß .-]/g,'')+'.pdf',data:r.b});toast(r.failed?'PDF erstellt, aber '+r.failed+' Fotos konnten nicht geladen werden.':'PDF erstellt.')}
+  catch(x){if(x?.code!='declined')toast(x?.code=='host_unavailable'?'Diese App kann keine Dateien speichern. Öffne die Seite im Browser.':'Das PDF konnte nicht gespeichert werden. Bitte noch einmal versuchen.')}
+  b.disabled=false;b.textContent='PDF mit Fotos speichern'}
+});
+const boot=async h=>{h=h||{};await openDb();if(h.id&&recs[h.id]&&!recs[h.id].del&&h.view=='step'){cur=recs[h.id];view='step';step=h.step||0}render();if(h.y)scrollTo(0,h.y);cloudStart()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script></body></html>
