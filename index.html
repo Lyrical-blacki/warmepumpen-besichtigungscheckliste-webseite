@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <title>Wärmepumpen-Check</title>
-<meta name="claude:search" content="Geführte Checkliste für den Besichtigungstermin einer Wärmepumpe, gemacht fürs Handy. Man geht zwölf Schritte vom Küchentisch über Heizungskeller und Räume bis zum Aufstellort durch, trägt Daten ein und macht Pflichtfotos. Am Ende stehen offene Punkte, überschlägige Heizlast, Hinweise und ein PDF-Bericht. Blau und weiß mit Hausschnitt. Auch: Vor-Ort-Aufnahme, Aufmaß, Heizungs-Check.">
+<meta name="claude:search" content="Geführte Checkliste für den Besichtigungstermin einer Wärmepumpe, gemacht fürs Handy. Man geht Schritt für Schritt vom Küchentisch über Heizungskeller und Räume bis zum Aufstellort durch, trägt Daten ein und macht Pflichtfotos. Dazu ein KfW-Förderrechner und eine Vorauswahl für Bosch-Wärmepumpen, am Ende ein PDF-Bericht. Blau und weiß mit Hausschnitt. Auch: Vor-Ort-Aufnahme, Aufmaß, Heizungs-Check.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -24,6 +24,7 @@ a{color:var(--link)}
 .home .wrap{padding-top:26px}
 .home h1+p{margin:10px 0 18px;max-width:34em}
 .home button.main{background:#fff;color:#0b57a4;border-color:#fff;width:100%;font-size:19px;min-height:56px}
+.home .acts button{background:none;border-color:#ffffffa0;color:#fff}
 .home svg{display:block;width:100%;height:auto;margin-top:18px}
 .sec{padding-block:28px}.sec h2{margin-bottom:12px}
 .item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
@@ -59,6 +60,13 @@ textarea{min-height:88px;resize:vertical;display:block}
 .big{font:700 44px/1.05 "Barlow Semi Condensed",Arial,sans-serif;font-variant-numeric:tabular-nums}
 .room{border:1.5px solid var(--line);border-radius:10px;padding:4px 14px 12px;margin-top:16px}
 .room>.hd{padding-top:10px}
+#sum{font-weight:600;padding-bottom:8px}#sum:empty{display:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.two .big{font-size:clamp(28px,8vw,44px)}.two span{font-size:15px;color:var(--mut)}
+.stack{display:flex;height:46px;border-radius:6px;overflow:hidden;margin:14px 0 6px;background:var(--line)}.stack i{display:block}
+.g1{background:#0b57a4}.g2{background:#d62818}.g3{background:#f0a000}.g0{background:var(--line)}
+.leg{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:4px 10px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}.leg i{width:16px;height:16px;border-radius:4px;margin-top:5px}.leg b{font-variant-numeric:tabular-nums}.leg small{grid-column:2/4;color:var(--mut);font-size:15px;line-height:1.4}
+.cmp{margin-top:12px}.cmp p{display:flex;justify-content:space-between;gap:10px;font-size:15px}.cmp div{height:12px;border-radius:4px;background:var(--line);margin:2px 0 10px;overflow:hidden}.cmp div i{display:block;height:100%;background:#0b57a4}
+.dev{padding:12px 0;border-top:1px solid var(--line)}.dev p{display:flex;justify-content:space-between;gap:10px;font-weight:600}.dev small{display:block;color:var(--mut);font-size:15px}.dev div{position:relative;height:14px;background:var(--line);border-radius:4px;margin:6px 0}.dev div i{display:block;height:100%;border-radius:4px;background:var(--mut)}.dev.rec div i{background:#0b57a4}.dev div u{position:absolute;top:-4px;bottom:-4px;width:3px;background:#d62818}
 .foot{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-block:10px max(10px,env(safe-area-inset-bottom))}
 .foot .wrap{display:flex;gap:10px}.foot button{flex:1}.foot .main{flex:2}
 .miss{list-style:none;margin:0;padding:0}.miss button{width:100%;text-align:start;margin-bottom:8px;font-weight:500}.miss small{display:block;color:var(--mut)}
@@ -78,7 +86,7 @@ dialog img{width:100%;max-height:60vh;object-fit:contain;display:block;margin-bl
 <script>
 {
 const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const num=v=>{let s=String(v??'').replace(/\s/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return s!==''&&isFinite(s)?+s:null};
+const num=v=>{let s=String(v??'').replace(/[\s€]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return s!==''&&isFinite(s)?+s:null};
 const de=(n,d=0)=>n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -89,6 +97,10 @@ const N=(k,l,u,x={})=>({t:'num',k,l,u,...x}), C=(k,l,o,x={})=>({t:'one',k,l,o,..
 const m={m:1}, JN=['Ja','Nein','Unklar'];
 const has=(v,x)=>Array.isArray(v)&&v.includes(x);
 const unit=g=>({Erdgas:g('gaseinheit')||'kWh','Heizöl':'Liter','Flüssiggas':'Liter',Pellets:'kg',Scheitholz:'Raummeter'})[g('traeger')]||'kWh';
+const calc=()=>cur?.id=='_c';
+const EK=['Bis 30.000 €','30.001 bis 40.000 €','40.001 bis 50.000 €','50.001 bis 60.000 €','Über 60.000 €','Keine Angabe'];
+const fdate=g=>/^\d{4}-\d\d-\d\d$/.test(g('fdat')||'')?g('fdat'):today();
+const selbstJa=g=>dv('selbst',g)=='Ja';
 const ROOM=[
  T('name','Raum',{...m,h:'z. B. Wohnzimmer EG'}),N('qm','Fläche','m²'),N('soll','Wunschtemperatur','°C'),
  C('art','Heizfläche',['Heizkörper','Fußbodenheizung','Wandheizung','Keine'],m),
@@ -98,6 +110,15 @@ const ROOM=[
  C('ventil','Ventil',['Voreinstellbar','Nicht voreinstellbar','Unklar'],{h:'Wichtig für den hydraulischen Abgleich.',if:g=>g('art')=='Heizkörper'}),
  N('va','Verlegeabstand','cm',{if:g=>g('art')=='Fußbodenheizung'}),
  P('foto','Foto der Heizfläche mit Ventil'),T('notiz','Notiz')];
+/* Bosch-Außengeräte. Quelle: Installationsanleitungen 6721840669 und 6721842854 (04/2026), Energiedatenblätter ORE.
+   a/b = Heizleistung bei 55 °C Vorlauf und -7 / -22 °C, k = max. bei A-7/W35, mi = kleinste Leistung bei A2/W35,
+   tag = max. Schallleistung, st = geräuscharmer Betrieb 1 bis 4 [dB(A), kW bei A-7/W35] */
+const BOSCH=[
+ {n:'4 OR-S',a:3.6,b:3.1,k:3.92,mi:1.8,tag:51.2,st:[[46,2.61],[43,2.34],[43,2.2],[40.5,1.98]],el:'230 V, 16 A',ma:'1100 × 800 × 540 mm, 143 kg'},
+ {n:'5 OR-S',a:5.6,b:5.1,k:5.42,mi:1.8,tag:53,st:[[50,4.2],[48,3.53],[46,3.22],[41.6,2.32]],el:'230 V, 16 A',ma:'1100 × 800 × 540 mm, 143 kg'},
+ {n:'7 OR-S',a:5.9,b:5.2,k:6.71,mi:1.8,tag:57.7,st:[[50,4.4],[48,3.83],[46,3.39],[43.8,2.64]],el:'230 V, 16 A',ma:'1100 × 800 × 540 mm, 143 kg'},
+ {n:'10 OR-T',a:9.3,b:8.8,k:9.57,mi:2.1,tag:58,st:[[52,7.06],[48,6.17],[49,5.29],[45,4.09]],el:'400 V, 3 × 16 A',ma:'1350 × 1100 × 540 mm, 212 kg'},
+ {n:'12 OR-T',a:11.1,b:11.1,k:11.56,mi:2.1,tag:60,st:[[55,9.03],[52,7.06],[52,6.17],[46,4.9]],el:'400 V, 3 × 16 A',ma:'1350 × 1100 × 540 mm, 212 kg'}];
 const S=[
 {id:'kunde',z:'Am Küchentisch',n:'Kunde und Termin',f:[
  T('name','Name des Kunden',m),T('strasse','Straße und Hausnummer',m),T('ort','PLZ und Ort',{...m,h:'Die PLZ bestimmt später die Norm-Außentemperatur.'}),
@@ -126,16 +147,24 @@ const S=[
  C('teilbeheizt','Werden alle Räume normal beheizt?',['Ja','Nein, einige bleiben kalt'],{...m,h:'Bleiben Räume kalt, ist der echte Bedarf höher als der Verbrauch.'}),
  N('strom','Haushaltsstrom pro Jahr','kWh'),
  P('rechnung','Letzte Abrechnungen',{...m,h:'Alle Seiten mit Verbrauch und Zeitraum.'})],live:'last'},
-{id:'wunsch',z:'Am Küchentisch',n:'Wünsche und Förderung',f:[
+{id:'wunsch',z:'Am Küchentisch',n:'Wünsche',f:[
  C('wpart','Gewünschte Wärmepumpe',['Luft/Wasser Monoblock','Luft/Wasser Split','Sole/Wasser','Noch offen'],m),T('marke','Wunschhersteller'),
  M('extras','Zusätzlich gewünscht',['Kühlen im Sommer','Warmwasser über Wärmepumpe','Smartphone-Steuerung','Keine Extras']),
  C('pv','Photovoltaik',['Vorhanden','Geplant','Nein'],m),N('pvkwp','PV-Leistung','kWp',{if:g=>['Vorhanden','Geplant'].includes(g('pv'))}),
  C('wallbox','Wallbox',['Vorhanden','Geplant','Nein'],m),
  T('termin','Wunschtermin für den Einbau'),
- C('laeuft','Funktioniert die alte Heizung noch?',['Ja','Nein, Ausfall'],{...m,h:'Wichtig für die Förderung und für eine Übergangslösung.'}),
- C('auftrag','Wurde schon ein Auftrag erteilt oder begonnen?',['Nein','Ja'],m),
- C('eink','Einkommensbonus',['Kommt wohl infrage','Eher nicht','Kunde prüft'],{h:'Maßgeblich ist das zu versteuernde Haushaltseinkommen. Keine Beträge notieren, der Kunde weist es selbst nach.'}),
- A('wunschtxt','Was ist dem Kunden besonders wichtig?')],live:'foerder'},
+ A('wunschtxt','Was ist dem Kunden besonders wichtig?')]},
+{id:'foerder',z:'Am Küchentisch',n:'Förderrechner',f:[
+ N('fkost','Geplante Gesamtkosten','€',{...m,h:'Brutto, mit Einbau, Speicher, Elektroarbeiten, Demontage und hydraulischem Abgleich. Eine Schätzung reicht.'}),
+ C('selbst','Wohnt der Eigentümer selbst im Haus?',['Ja','Nein'],{...m,h:'Mit Hauptwohnsitz. Sonst gibt es nur die Grundförderung.',def:g=>g('rolle')?(/^Eigentümer,/.test(g('rolle'))?'Ja':'Nein'):''}),
+ C('fheiz','Welche Heizung wird ersetzt?',['Gasheizung','Gas-Etagenheizung','Ölheizung','Kohleheizung','Nachtspeicher','Pellets / Holz','Fernwärme','Wärmepumpe','Andere'],{...m,def:g=>({Erdgas:'Gasheizung','Flüssiggas':'Gasheizung','Heizöl':'Ölheizung',Pellets:'Pellets / Holz',Scheitholz:'Pellets / Holz','Fernwärme':'Fernwärme'})[g('traeger')]||''}),
+ N('kbj','Baujahr der alten Heizung','',{dup:1,h:'Gas- und Holzheizungen müssen für den Klimabonus mindestens 20 Jahre in Betrieb sein.'}),
+ C('laeuft','Funktioniert die alte Heizung noch?',['Ja','Nein, Ausfall'],{...m,h:'Den Klimabonus gibt es nur für funktionstüchtige Heizungen.'}),
+ C('kind','Kind unter 18 im Haushalt gemeldet?',['Ja','Nein'],{...m,h:'Erhöht die Einkommensgrenze einmalig um 10.000 €, egal wie viele Kinder.',if:selbstJa}),
+ C('ek','Zu versteuerndes Haushaltseinkommen',EK,{...m,h:g=>{const y=fdate(g).slice(0,4);return'Durchschnitt aus den Steuerbescheiden '+(y-3)+' und '+(y-2)+', Eigentümer und Partner zusammen. Nicht das Bruttogehalt.'},if:selbstJa}),
+ N('we','Wohneinheiten im Gebäude','',{dup:1}),N('bj','Baujahr des Gebäudes','',{dup:1,if:()=>calc()}),
+ D('fdat','Geplantes Datum des KfW-Antrags',{h:'Leer lassen für heute. Der Tag des Antrags entscheidet über die Höhe.'}),
+ C('auftrag','Wurde schon ein Auftrag erteilt oder begonnen?',['Nein','Ja'],{...m,h:'Gemeint ist ein Vertrag ohne Förder-Bedingung oder der Baubeginn.'})],live:'foerder'},
 {id:'heizung',z:'Im Heizungskeller',n:'Vorhandene Heizung',f:[
  P('typenschild','Typenschild des Kessels',{...m,h:'Nah heran, gerade halten, Licht dazu. Danach prüfen, ob alles lesbar ist.'}),
  T('hersteller','Hersteller',m),T('modell','Typ / Modell',m),N('kbj','Baujahr der Heizung','',m),N('kw','Nennleistung','kW',m),
@@ -186,17 +215,25 @@ const S=[
  T('platzort','Wo soll das Außengerät hin?',{...m,h:'z. B. Garten, Nordseite neben Terrasse'}),
  C('mont','Aufstellung',['Auf dem Boden','An der Wand','Auf dem Dach'],m),C('grund','Untergrund',['Rasen / Erde','Pflaster','Beton','Kies'],m),
  P('ortfoto','Aufstellort von vorne, mit Zollstock',m),P('ortseiten','Aufstellort von links und rechts',m),
- M('zone','Was liegt im Schutzbereich?',['Nichts davon','Fenster oder Tür','Lichtschacht','Kellerabgang','Gully / Bodenablauf','Lüftungsöffnung','Fallrohr','Steckdose / Schalter / Lampe','Senke / Mulde','Gehweg / Stellplatz','Nachbargrundstück'],{...m,h:'Für Geräte mit Propan (R290). Schau rundum mindestens 1 m, nach vorne besser 2 m. Es gilt das Maß aus der Herstelleranleitung.'}),
+ M('zone','Was liegt im Schutzbereich?',['Nichts davon','Fenster oder Tür','Lichtschacht','Kellerabgang','Gully / Bodenablauf','Lüftungsöffnung','Fallrohr','Steckdose / Schalter / Lampe','Senke / Mulde','Gehweg / Stellplatz','Nachbargrundstück'],{...m,h:'Für Geräte mit Propan (R290). Bosch 4 bis 12 OR an der Hauswand: 1 m nach vorne und zu beiden Seiten. Mit Mauer oder Barriere gelten andere Maße, siehe Installationsanleitung.'}),
  N('grenze','Abstand zur Grundstücksgrenze','m',m),
  N('nb','Abstand zum nächsten Nachbarfenster','m',{...m,h:'Zum nächsten Schlaf- oder Wohnraumfenster.'}),
  C('gebiet','Gebietsart',['Reines Wohngebiet','Allgemeines Wohngebiet','Mischgebiet / Dorfgebiet','Gewerbegebiet','Unklar'],{...m,h:'Steht im Bebauungsplan der Gemeinde.'}),
  C('lage','Lage des Geräts',['Frei stehend','An einer Wand','In einer Ecke'],{...m,h:'Wände werfen Schall zurück. Ecken sind am lautesten.'}),
- N('lw','Schallleistung nachts laut Datenblatt','dB(A)',{h:'Falls das Gerät schon feststeht.'}),
+ N('lw','Schallleistung nachts laut Datenblatt','dB(A)',{h:'Nur für andere Hersteller. Bosch-Geräte rechnet der Schritt Bosch-Vorauswahl automatisch.'}),
  P('nachbar','Blick zum Nachbarn',m),C('schlaf','Eigenes Schlafzimmer in der Nähe?',['Nein','Ja'],m),
  C('kondensat','Kondensat ableiten',['Versickern im Kiesbett','Anschluss an Abfluss','Unklar'],{...m,h:'Es fallen viele Liter am Tag an. Muss frostfrei abfließen.'}),
  N('graben','Länge Graben bis Hauswand','m'),C('kran','Anlieferung',['Mit Sackkarre möglich','Kran nötig','Unklar'],m),
  P('durchaussen','Wanddurchführung von außen',m),A('aussentxt','Hindernisse, Leitungen im Boden, Bäume')],live:'schall'},
 {id:'ende',z:'Abschluss',n:'Prüfen und Bericht',f:[A('notiz','Notizen und Absprachen mit dem Kunden'),T('naechste','Nächster Schritt',{h:'z. B. Angebot bis Freitag schicken'})],end:1}];
+S.splice(S.length-1,0,{id:'bosch',z:'Abschluss',n:'Bosch-Vorauswahl',f:[
+ N('hl','Heizlast nach DIN EN 12831','kW',{h:'Falls schon berechnet. Sonst nimmt der Check die Schätzung aus dem Verbrauch.'}),
+ ...[['verbrauch','traeger'],['verbrauch','gaseinheit'],['verbrauch','v1'],['verbrauch','wwdrin']].map(([i,k])=>{const f=S.find(x=>x.id==i).f.find(x=>x.k==k);return{...f,m:0,dup:1,if:g=>calc()&&!num(g('hl'))&&(!f.if||f.if(g))}}),
+ N('nat','Norm-Außentemperatur','°C',{im:'text',h:'Hängt von der PLZ ab, meist zwischen −8 und −16 °C. In der Klimakarte des Bundesverbands Wärmepumpe nachsehen. Leer = −12 °C.'}),
+ N('vlaus','Höchste Vorlauftemperatur nach dem Umbau','°C',{h:'Nach möglichem Heizkörpertausch.'}),
+ N('pers','Personen im Haushalt','',{dup:1}),C('wwp','Warmwasser über die Wärmepumpe?',['Ja','Nein'],{def:()=>'Ja'}),
+ ...['nb','gebiet','lage'].map(k=>({...S.find(x=>x.id=='aussen').f.find(x=>x.k==k),m:0,dup:1,if:()=>calc()})),
+ C('bosch','Außengerät festlegen',BOSCH.map(b=>b.n),{h:'Leer lassen, dann gilt die Empfehlung unten.'})],live:'bosch'});
 const PACK=['Handy geladen, Seite schon geöffnet','Zollstock und Laser-Messgerät','Taschenlampe','Anlege-Thermometer','Messschieber für Rohre','Kleiner Spiegel für Typenschilder','Glas für die Wasserprobe','Überschuhe'];
 
 /* ---------- Speicher ---------- */
@@ -208,7 +245,7 @@ const put=async(s,v,k)=>{if(!idb)throw 0;const tx=idb.transaction(s,'readwrite')
 const drop=async k=>{delete mem[k];if(urls[k]){URL.revokeObjectURL(urls[k]);delete urls[k]}try{const tx=idb.transaction('ph','readwrite');tx.objectStore('ph').delete(k)}catch(e){}};
 const blob=async k=>mem[k]||(idb?rq(idb.transaction('ph').objectStore('ph').get(k)).catch(()=>null):null);
 const save=c=>put('c',structuredClone(c)).then(()=>{canSave=true;stat()},()=>{canSave=false;stat()});
-let timer;function touch(c){c.t=Math.max(Date.now(),(c.t||0)+1);save(c);stat();clearTimeout(timer);timer=setTimeout(sync,1500)}
+let timer;function touch(c){if(c.id=='_c')return;c.t=Math.max(Date.now(),(c.t||0)+1);save(c);stat();clearTimeout(timer);timer=setTimeout(sync,1500)}
 const G=k=>cur.f[k]?.v;
 function setv(k,v){cur.f[k]={v,t:Math.max(Date.now(),(cur.f[k]?.t||0)+1)};touch(cur)}
 
@@ -245,7 +282,7 @@ async function cloudStart(){const use=n=>window.claude?.use?window.claude.use(n)
    else{const old=JSON.stringify([c.f,c.p,c.del]),syn=c._s===c.t,more=merge(c,r);if(old!==JSON.stringify([c.f,c.p,c.del])){ch=true;save(c)}
     if(more){if(c._s===c.t)c._s=0}else if(syn||!more){const w=Object.keys(c.p).some(i=>(!c.p[i].a&&!c.p[i].d)||(c.p[i].d&&c.p[i].a&&!c.p[i].x));if(!w)c._s=c.t}}}
   if(!s.metadata.fromCache){if(!ready){ready=true;cloud='ok';sync()}}
-  if(ch&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'')&&!$('dlg').open){if(cur?.del)view='home';render(true)}stat()},
+  if(ch&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'')&&!$('dlg').open){if(cur?.del)view='home';if(!calc())render(true)}stat()},
   ()=>{db=null;cloud='off';stat()})}
 addEventListener('online',()=>sync());setInterval(()=>{if(cloud=='retry')sync()},30000);
 
@@ -253,8 +290,10 @@ addEventListener('online',()=>sync());setInterval(()=>{if(cloud=='retry')sync()}
 const rooms=c=>Object.keys(c.f).filter(k=>/^r:[^:]+:_$/.test(k)&&c.f[k].v).sort((a,b)=>c.f[a].v-c.f[b].v).map(k=>k.split(':')[1]);
 const getter=(c,pre='')=>k=>c.f[pre+k]?.v??(pre?'':undefined);
 const pics=(c,slot)=>Object.keys(c.p).filter(i=>c.p[i].s==slot&&!c.p[i].d).sort((a,b)=>c.p[a].n-c.p[b].n);
+const DEFS={};[...S.flatMap(s=>s.f)].forEach(f=>{if(f.def)DEFS[f.k]=f.def});
+function dv(k,g){return g(k)||DEFS[k]?.(g)||''}
 const vis=(fl,g)=>!fl.if||fl.if(g);
-const filled=(c,fl,pre)=>{if(fl.t=='photo')return pics(c,pre+fl.k).length>0;const v=c.f[pre+fl.k]?.v;return Array.isArray(v)?v.length>0:v!=null&&String(v).trim()!==''};
+const filled=(c,fl,pre)=>{if(fl.t=='photo')return pics(c,pre+fl.k).length>0;const v=c.f[pre+fl.k]?.v||(fl.def?fl.def(getter(c,pre)):c.f[pre+fl.k]?.v);return Array.isArray(v)?v.length>0:v!=null&&String(v).trim()!==''};
 function missing(c,s){const out=[],go=(fs,pre,pl)=>{const g=getter(c,pre);for(const fl of fs)if(fl.m&&vis(fl,g)&&!filled(c,fl,pre)&&!c.f['na:'+pre+fl.k]?.v)out.push({k:pre+fl.k,l:pl+fl.l,ph:fl.t=='photo'})};
  go(s.f,'','');if(s.rooms){const rs=rooms(c);if(!rs.length)out.push({k:'addroom',l:'Mindestens einen Raum aufnehmen'});rs.forEach((r,i)=>go(ROOM,'r:'+r+':',(c.f['r:'+r+':name']?.v||'Raum '+(i+1))+': '))}return out}
 function load(c){const g=getter(c),vs=['v1','v2','v3'].map(k=>num(g(k))).filter(x=>x>0);if(!vs.length||!g('traeger'))return null;
@@ -267,6 +306,63 @@ function load(c){const g=getter(c),vs=['v1','v2','v3'].map(k=>num(g(k))).filter(
  const fl=num(g('flaeche'));return{kw:q/2000,lo:q/2200,up:q/1800,q,eta,ww,holz,wm:fl?q/2000*1000/fl:null}}
 function noise(c){const g=getter(c),lw=num(g('lw')),d=num(g('nb')),k={'Frei stehend':3,'An einer Wand':6,'In einer Ecke':9}[g('lage')];if(!lw||!d||!k)return null;
  return{lp:lw-20*Math.log10(d)-11+k,lim:{'Reines Wohngebiet':35,'Allgemeines Wohngebiet':40,'Mischgebiet / Dorfgebiet':45,'Gewerbegebiet':50}[g('gebiet')]}}
+/* KfW 458. Quelle: Merkblatt 600 000 5131, gültig ab 24.09.2026. Zuletzt geprüft: PRUEF */
+const PRUEF='2026-12-27',KSTUFEN=[['2028-08-01',0],['2028-02-01',4],['2027-08-01',8],['2027-02-01',12],['0000',16]];
+const eur=n=>de(Math.round(n))+' €',dd=x=>x.split('-').reverse().join('.');
+function kosten1(d){const y=+d.slice(0,4),mo=+d.slice(5,7),n=d<'2027-02-01'?0:(y-2027)*2+(mo>=8?2:mo>=2?1:0);return 28000-750*Math.min(8,n)}
+function kfw(c,dat){const g=getter(c),ko=num(g('fkost')),d=dat||fdate(g),we=Math.max(1,Math.round(num(g('we'))||1)),fh=dv('fheiz',g),sb=dv('selbst',g),kbj=num(g('kbj')),nein=[],tip=[];
+ if(!ko||ko<=0)return null;
+ if(g('rolle')=='Mieter')nein.push('Mieter können keinen Antrag stellen, nur Eigentümer.');
+ if(g('auftrag')=='Ja')nein.push('Es wurde schon beauftragt oder begonnen. Dann ist die Förderung ausgeschlossen, außer der Vertrag enthält eine aufschiebende oder auflösende Förder-Bedingung.');
+ if(fh=='Wärmepumpe')nein.push('Der Austausch einer vorhandenen Wärmepumpe wird laut ADAC nicht mehr gefördert.');
+ const b=num(g('bj'));if(b&&+d.slice(0,4)-b<5)nein.push('Der Bauantrag muss mindestens fünf Jahre zurückliegen.');
+ if(ko<300)nein.push('Die Kosten müssen mindestens 300 € betragen.');
+ const hoch=kosten1(d)+15000*Math.min(5,we-1)+8000*Math.max(0,we-6),foe=Math.min(ko,hoch);
+ let kl=0,kw,satz=KSTUFEN.find(x=>d>=x[0])[1],alter=kbj?+d.slice(0,4)-kbj:null;
+ if(!satz)kw='Entfällt für Anträge ab 01.08.2028.';else if(!sb)kw='Noch offen: Wohnt der Eigentümer selbst im Haus?';else if(sb!='Ja')kw='Nur für Eigentümer, die selbst dort wohnen.';
+ else if(!fh)kw='Noch offen: Welche Heizung wird ersetzt?';else if(['Fernwärme','Wärmepumpe','Andere'].includes(fh))kw='Für diese Heizungsart nicht vorgesehen.';
+ else if(!g('laeuft'))kw='Noch offen: Funktioniert die alte Heizung noch?';else if(g('laeuft')!='Ja')kw='Die alte Heizung muss noch funktionieren.';
+ else if(['Gasheizung','Pellets / Holz'].includes(fh)){if(alter==null)kw='Noch offen: Baujahr der alten Heizung.';else if(alter<20)kw='Die Heizung ist erst '+alter+' Jahre alt, nötig sind 20.';else{kl=satz;kw='Heizung läuft noch und ist mindestens 20 Jahre alt.';if(alter==20)tip.push('Die Heizung ist genau an der 20-Jahre-Grenze. Tag der Inbetriebnahme prüfen.')}}
+ else{kl=satz;kw=fh+' funktioniert noch, das Alter ist egal.'}
+ let ei=0,ew,i=EK.indexOf(g('ek')),e=i-(g('kind')=='Ja'?1:0);
+ if(!sb)ew='Noch offen: Wohnt der Eigentümer selbst im Haus?';else if(sb!='Ja')ew='Nur für Eigentümer, die selbst dort wohnen.';else if(i<0||i==5)ew='Noch offen: Einkommen.';
+ else{ei=e<=0?40:e==1?30:e==2?10:0;ew=ei?'Einkommen '+EK[i]+(g('kind')=='Ja'?' mit Kind.':'.'):'Einkommen liegt über der Grenze.'}
+ const max=i>=0&&i<5&&e<=0&&sb=='Ja'?80:70,roh=30+kl+ei,proz=Math.min(max,roh),ek=proz-30-kl;
+ const teil=foe/we,G1=foe*.3,G2=teil*kl/100,G3=teil*ek/100,sum=nein.length?0:G1+G2+G3;
+ if(we>1&&(kl||ei))tip.push('Mehrere Wohnungen: Boni gibt es nur für die selbst bewohnte Wohnung, also für '+eur(teil)+' der Kosten. Dafür ist ein Zusatzantrag nötig.');
+ if(roh>max)tip.push('Zusammen wären es '+roh+' %. Die Obergrenze liegt bei '+max+' %, der Rest verfällt.');
+ return{offen:[kw,ew].some(x=>/^Noch offen/.test(x)),ko,hoch,foe,we,d,kl,kw,ei:ek,ew,proz,G1,G2,G3,sum,rest:ko-sum,nein,tip,max}}
+function kfwHtml(c){const k=kfw(c);if(!k)return'<div class="note">Trage die geplanten Gesamtkosten ein, dann siehst du hier den Zuschuss.</div>';
+ const w=x=>(x/k.ko*100).toFixed(2)+'%',ln=(q,t,p,x,why)=>`<div class="leg"><i class="${q}"></i><span>${t}${p!=null?' '+p+' %':''}</span><b>${eur(x)}</b>${why?`<small>${esc(why)}</small>`:''}</div>`;
+ const tage=[k.d,...['2027-02-01','2027-08-01','2028-02-01','2028-08-01'].filter(x=>x>k.d)].slice(0,4),v=tage.map(t=>kfw(c,t));
+ return`<div class="note ${k.nein.length?'warn':''}">${k.nein.length?`<b>So gibt es keine Förderung</b><ul>${k.nein.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<div class="two"><div><span>KfW zahlt${k.offen?' mindestens':''}</span><div class="big">${eur(k.sum)}</div></div><div><span>Kunde zahlt ${k.offen?'höchstens':'selbst'}</span><div class="big">${eur(k.rest)}</div></div></div>
+ <div class="stack" role="img" aria-label="Zuschuss ${eur(k.sum)} von ${eur(k.ko)}"><i class="g1" style="width:${w(k.G1)}"></i><i class="g2" style="width:${w(k.G2)}"></i><i class="g3" style="width:${w(k.G3)}"></i></div>
+ <p style="margin-bottom:10px">${k.we>1?`Zuschuss auf ${eur(k.foe)} förderfähige Kosten`:`${k.proz} % von ${eur(k.foe)} förderfähigen Kosten`}${k.ko>k.hoch?`. Von den ${eur(k.ko)} zählen höchstens ${eur(k.hoch)}.`:'.'}</p>
+ ${ln('g1','Grundförderung',30,k.G1,'Für alle Eigentümer.')}${ln('g2','Klimageschwindigkeits-Bonus',k.kl,k.G2,k.kw)}${ln('g3','Einkommens-Bonus',k.ei,k.G3,k.ew)}${ln('g0','Eigenanteil',null,k.rest,'')}
+ ${k.tip.length?`<ul>${k.tip.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+ ${v.length>1?`<div class="cmp"><b style="margin-bottom:6px">Was Warten kostet</b>${v.map((x,i)=>`<p><span>${i?'Antrag ab '+dd(tage[i]):'Antrag am '+dd(k.d)}</span><b>${eur(x.sum)}</b></p><div><i style="width:${(x.sum/Math.max(...v.map(z=>z.sum))*100).toFixed(1)}%"></i></div>`).join('')}</div>`:''}`}</div>
+ <div class="note"><b>Reihenfolge, damit nichts verloren geht</b><ul><li>Du erstellst die Bestätigung zum Antrag (BzA)</li><li>Vertrag mit aufschiebender oder auflösender Bedingung und geplantem Datum schließen</li><li>Der Kunde stellt den Antrag selbst in „Meine KfW“</li><li>Erst nach der Zusage anfangen, dann 36 Monate Zeit</li></ul></div>
+ ${stand()}`}
+const stand=()=>`<p class="hint" style="margin-top:14px">Regeln laut KfW-Merkblatt 458, gültig ab 24.09.2026, zuletzt geprüft am ${dd(PRUEF)}. Die Stufen bis 2028 sind schon eingebaut. ${(new Date(today())-new Date(PRUEF))/864e5>60?'<b style="color:var(--red)">Die Prüfung ist über 60 Tage alt. Bitte erst bei der KfW nachsehen.</b> ':''}Für Anfang 2027 sind weitere Änderungen für Wärmepumpen geplant, die noch nicht eingerechnet sind. Unverbindlich, es entscheidet die KfW: <a href="https://www.kfw.de/458" target="_blank" rel="noopener">kfw.de/458</a></p>`;
+const lp=(g,lw)=>{const d=num(g('nb')),k={'Frei stehend':3,'An einer Wand':6,'In einer Ecke':9}[g('lage')];return d&&k?lw-20*Math.log10(d)-11+k:null};
+const LIM={'Reines Wohngebiet':35,'Allgemeines Wohngebiet':40,'Mischgebiet / Dorfgebiet':45,'Gewerbegebiet':50};
+function boschCalc(c){const g=getter(c),L=load(c),q=num(g('hl'))||L?.kw;if(!q)return{need:L?.need};
+ let t=num(String(g('nat')??'').replace(/[−–]/g,'-'));const nt=t==null;if(nt)t=-12;if(t>0)t=-t;
+ const pers=num(g('pers')),ww=dv('wwp',g)=='Ja'?(pers||0)*.25:0,Q=q+ww;
+ const P=(b,x)=>x>=-7?b.a:Math.max(0,b.a+(b.b-b.a)*(-7-x)/15),H=x=>q*(15-x)/(15-t)+ww;
+ const l=BOSCH.map(b=>{let v=5;while(v>t&&P(b,v)>=H(v))v-=.1;const voll=P(b,t)>=Q;if(v<t||voll)v=t;return{b,p:P(b,t),voll,biv:v,ok:voll||v<=-6.95}});
+ let rec=l.find(x=>x.ok);const sel=l.find(x=>x.b.n==g('bosch'))||rec;return{q,Q,ww,t,nt,l,rec,sel,quelle:num(g('hl'))?'berechnete Heizlast':'Schätzung aus dem Verbrauch',pers}}
+function nacht(c,b){const g=getter(c),lim=LIM[g('gebiet')];if(lp(g,50)==null||!lim)return null;const r=[[b.tag,null],...b.st].map(([d,k],i)=>({i,k,x:lp(g,d)})),z=r.find(x=>x.x<=lim-6),y=r.find(x=>x.x<=lim);return{lim,z,y,best:r.reduce((a,x)=>x.x<a.x?x:a)}}
+function boschHtml(c){const g=getter(c),r=boschCalc(c);if(r.need!==undefined||!r.l)return`<div class="note">${r.need||'Trage die Heizlast oder den Verbrauch ein, dann erscheint hier die Vorauswahl.'}</div>`;
+ const mx=Math.max(r.Q,11.1)*1.05,vl=num(g('vlaus')),s=r.sel,n=s&&nacht(c,s.b),st=x=>x.i?'im geräuscharmen Betrieb '+x.i:'auch ohne Nachtabsenkung';
+ return`<div class="note"><b>${r.rec?'Empfehlung':'Kein einzelnes Gerät reicht'}</b>${r.rec?`<div class="big">Bosch AW ${r.rec.b.n}</div>`:'<p>Die Heizlast ist zu hoch für 12 OR-T. Kaskade oder größere Anlage mit Bosch planen.</p>'}
+ <p style="margin:8px 0 12px">Bedarf ${de(r.Q,1)} kW bei ${de(r.t)} °C: ${de(r.q,1)} kW Heizlast (${r.quelle})${r.ww?' plus '+de(r.ww,1)+' kW für Warmwasser':''}.${r.nt?' Norm-Außentemperatur fehlt, gerechnet mit −12 °C.':''}${dv('wwp',g)=='Ja'&&!r.pers?' Personenzahl fehlt, Warmwasser ist nicht eingerechnet.':''}</p>
+ ${r.l.map(x=>`<div class="dev ${x==s?'rec':''}"><p><span>AW ${x.b.n}</span><span>${x.biv>-4.95&&!x.voll?'zu klein':!x.ok?'knapp':x.p>r.Q*1.6?'zu groß':'passt'}</span></p><div><i style="width:${(x.p/mx*100).toFixed(1)}%"></i><u style="left:${(r.Q/mx*100).toFixed(1)}%"></u></div><small>${de(x.p,1)} kW bei ${de(r.t)} °C und 55 °C Vorlauf. ${x.voll?'Schafft es ohne Heizstab.':x.biv>=4.9?'Heizstab schon über +5 °C nötig.':'Heizstab hilft unter '+de(x.biv)+' °C.'}</small></div>`).join('')}
+ <p class="hint" style="margin-top:8px">Roter Strich = Bedarf. Empfohlen wird das kleinste Gerät, das bis −7 °C ohne Heizstab auskommt.</p></div>
+ ${s?`<div class="note"><b>Technik AW ${s.b.n}</b><ul><li>Strom: ${s.b.el}</li><li>Außengerät: ${s.b.ma}</li><li>Kleinste Leistung ${de(s.b.mi,1)} kW, höchste ${de(s.b.k,2)} kW bei −7 °C und 35 °C Vorlauf</li><li>${vl>60?'Vorlauf über 60 °C: nur Compress 6800i, bei −10 °C bis 65 °C. Besser Heizkörper tauschen.':vl?'Vorlauf '+de(vl)+' °C: Compress 5800i (bis 60 °C) oder 6800i möglich.':'Compress 5800i bis 60 °C Vorlauf, 6800i bis 75 °C, bei −10 °C bis 65 °C.'}</li></ul></div>
+ <div class="note ${n&&!n.z?'warn':''}"><b>Schall nachts beim Nachbarn</b>${n?`<p style="margin-top:6px">${n.z?`Das Ziel von ${n.lim-6} dB(A) wird ${st(n.z)} erreicht: etwa ${de(n.z.x)} dB(A).`+(n.z.i?` Dann leistet das Gerät bei −7 °C und 35 °C Vorlauf noch ${de(n.z.k,1)} kW.`:''):n.y?`Der Richtwert von ${n.lim} dB(A) wird ${st(n.y)} eingehalten, mit etwa ${de(n.y.x)} dB(A). Das Ziel mit 6 dB Abstand (${n.lim-6} dB(A)) wird verfehlt. Genauer nachrechnen.`:`Der Richtwert von ${n.lim} dB(A) wird auch im leisesten Betrieb überschritten (etwa ${de(n.best.x)} dB(A)). Anderen Platz suchen.`}</p>`:'<p class="hint" style="margin-top:6px">Es fehlen Abstand zum Nachbarfenster, Gebietsart oder Lage des Geräts.</p>'}</div>`:''}
+ <p class="hint" style="margin-top:14px">Leistung laut Bosch-Energiedatenblättern, Technik und Schall laut Installationsanleitungen 04/2026. Nur eine Vorauswahl. Endgültig auslegen mit dem Planungstool im Bosch-Partnerportal und einer Heizlastberechnung.</p>`}
+function kurz(kind){if(kind=='foerder'){const k=kfw(cur);return k?(k.nein.length?'Keine Förderung, siehe unten':(k.offen?'Vorläufig: ':'')+'KfW '+eur(k.sum)+', Kunde '+eur(k.rest)):''}if(kind=='bosch'){const r=boschCalc(cur);return r.sel?'Bosch AW '+r.sel.b.n+' bei '+de(r.Q,1)+' kW Bedarf':''}return''}
 function hints(c){const g=getter(c),o=[],n=k=>num(g(k)),add=(x,t)=>x&&o.push(t),L=load(c),y=n('bj'),ky=n('kbj'),z=(g('zone')||[]).filter(x=>x!='Nichts davon'),no=noise(c);
  add(g('auftrag')=='Ja','Auftrag schon erteilt oder begonnen: Förderung ist gefährdet. Vor allem anderen klären.');
  add(g('dsgvo')=='Nein','Kunde ist mit Fotos und Speicherung nicht einverstanden. Fotos löschen und nur auf Papier notieren.');
@@ -301,7 +397,7 @@ function live(kind){if(kind=='last'||kind=='all'){const L=load(cur);if(!L)return
   return`<div class="note"><b>Geschätzte Heizlast</b><div class="big">${de(L.lo,1)} bis ${de(L.up,1)} kW</div><p class="hint" style="margin:8px 0 0">${L.wm?'Etwa '+de(L.wm)+' W pro m². ':''}Aus ${de(L.q)} kWh Heizwärme bei 1.800 bis 2.200 Vollbenutzungsstunden, Kesselwirkungsgrad ${de(L.eta*100)} %${L.ww?', Warmwasser mit 800 kWh pro Person abgezogen':''}. Nur ein Überschlag. Für die Auslegung brauchst du die Heizlastberechnung nach DIN EN 12831.</p></div>`}
  if(kind=='schall'){const s=noise(cur);if(!s)return'<div class="note">Mit Schallleistung, Abstand, Lage und Gebiet wird hier der Schall am Nachbarfenster geschätzt.</div>';
   return`<div class="note ${s.lim&&s.lp>s.lim-6?'warn':''}"><b>Schall am Nachbarfenster</b><div class="big">${de(s.lp)} dB(A)</div><p class="hint" style="margin:8px 0 0">${s.lim?'Richtwert der TA Lärm nachts: '+s.lim+' dB(A). Ziel sind '+(s.lim-6)+' dB(A) oder weniger, dann zählt das Gerät normalerweise nicht als zusätzliche Belastung. ':''}Überschlag ohne Zuschlag für Brummtöne. Für das Angebot den Schallrechner des Bundesverbands Wärmepumpe nutzen.</p></div>`}
- if(kind=='foerder')return'<div class="note"><b>Reihenfolge bei der KfW-Förderung</b><ul><li>Vertrag mit aufschiebender oder auflösender Bedingung schließen</li><li>Bestätigung zum Antrag (BzA) erstellen</li><li>Der Kunde stellt den Antrag bei der KfW</li><li>Erst nach der Zusage anfangen</li></ul><p class="hint" style="margin:8px 0 0">Die Fördersätze wurden im Juli 2026 gesenkt, weitere Änderungen ab Februar 2027 sind angekündigt. Vor jedem Angebot prüfen: <a href="https://www.kfw.de/458" target="_blank" rel="noopener">kfw.de/458</a></p></div>';return''}
+ if(kind=='foerder')return kfwHtml(cur);if(kind=='bosch')return boschHtml(cur);return''}
 
 /* ---------- Anzeige ---------- */
 const HOUSE=`<svg viewBox="0 0 720 372" role="img" aria-label="Hausschnitt mit dem Rundgang: Küchentisch, Heizungskeller, Räume, draußen"><g fill="none" stroke-linejoin="round" stroke-linecap="round">
@@ -314,31 +410,32 @@ const HOUSE=`<svg viewBox="0 0 720 372" role="img" aria-label="Hausschnitt mit d
 <g font-family="Barlow Semi Condensed,Arial,sans-serif" font-weight="700" font-size="25"><text x="12" y="210" fill="#fff">1 Küchentisch</text><text x="220" y="306" fill="#083f78">2 Keller</text><text x="222" y="150" fill="#083f78">3 Räume</text><text x="590" y="160" fill="#fff">4 Draußen</text></g></svg>`;
 const total=c=>S.reduce((a,s)=>a+missing(c,s).length,0);
 function home(){const l=Object.values(recs).filter(c=>!c.del).sort((a,b)=>b.t-a.t);
- return`<div class="top home"><div class="wrap"><h1>Wärmepumpen-Check</h1><p>Führt dich in vier Stationen durch die Besichtigung und zeigt am Ende, was noch fehlt.</p><button class="main" id="new">Neue Besichtigung starten</button>${HOUSE}</div></div>
+ return`<div class="top home"><div class="wrap"><h1>Wärmepumpen-Check</h1><p>Führt dich in vier Stationen durch die Besichtigung und zeigt am Ende, was noch fehlt.</p><button class="main" id="new">Neue Besichtigung starten</button><div class="acts"><button data-calc="foerder">Nur Förderung rechnen</button><button data-calc="bosch">Nur Bosch auswählen</button></div>${HOUSE}</div></div>
  <div class="wrap"><section class="sec"><h2>Deine Besichtigungen</h2>${l.length?l.map(c=>{const o=total(c);return`<div class="item"><button data-open="${esc(c.id)}">${esc(c.f.name?.v||'Ohne Namen')}<small>${esc([c.f.ort?.v,c.f.datum?.v?.split('-').reverse().join('.')].filter(Boolean).join(', '))}${c.f.ort?.v||c.f.datum?.v?' · ':''}${o?o+' Pflichtpunkte offen':'vollständig'}</small></button><button class="flat danger" data-del="${esc(c.id)}">Löschen</button></div>`}).join(''):'<p>Noch keine. Starte die erste Besichtigung, alles wird beim Tippen sofort gespeichert.</p>'}<p id="stat"></p></section>
  <section class="sec" style="padding-top:0"><h2>Vor der Abfahrt einpacken</h2><ul class="pack">${PACK.map(x=>`<li>${x}</li>`).join('')}</ul></section></div>`}
-function field(fl,pre=''){const k=pre+fl.k,g=getter(cur,pre);if(!vis(fl,g))return'';const v=cur.f[k]?.v,na=cur.f['na:'+k]?.v,id='f-'+k,e=esc,u=typeof fl.u=='function'?fl.u(g):fl.u;let b='';
+function field(fl,pre=''){const k=pre+fl.k,g=getter(cur,pre);if(!vis(fl,g))return'';const v=cur.f[k]?.v||(fl.def?fl.def(g):cur.f[k]?.v),h=typeof fl.h=='function'?fl.h(g):fl.h,na=cur.f['na:'+k]?.v,id='f-'+k,e=esc,u=typeof fl.u=='function'?fl.u(g):fl.u;let b='';
  if(fl.t=='one'||fl.t=='many')b=`<div class="opts" role="group" aria-labelledby="l-${e(id)}">${fl.o.map((o,i)=>`<button type="button" id="${e(id)}-${i}" data-${fl.t}="${e(k)}" data-v="${e(o)}" aria-pressed="${fl.t=='one'?v===o:has(v,o)}">${e(o)}</button>`).join('')}</div>`;
  else if(fl.t=='photo')b=`<div class="ph">${pics(cur,k).map((i,n)=>`<button type="button" class="t" data-pic="${e(i)}"><img data-src="${e(i)}" alt="${e(fl.l)} ${n+1}"></button>`).join('')}</div><div class="acts"><button type="button" class="cam" data-shoot="${e(k)}">Foto aufnehmen</button><button type="button" data-gal="${e(k)}">Aus Galerie</button></div>`;
  else if(fl.t=='area')b=`<textarea id="${e(id)}" data-k="${e(k)}">${e(v)}</textarea>`;
- else b=`<div class="in ${fl.t}"><input id="${e(id)}" data-k="${e(k)}" value="${e(v)}" autocomplete="off" ${fl.t=='date'?'type="date"':fl.t=='num'?'inputmode="decimal"':fl.im?`inputmode="${fl.im}"`:''}>${u?`<span>${e(u)}</span>`:''}</div>`;
+ else b=`<div class="in ${fl.t}"><input id="${e(id)}" data-k="${e(k)}" value="${e(v)}" autocomplete="off" ${fl.t=='date'?'type="date"':fl.t=='num'?`inputmode="${fl.im||'decimal'}"`:fl.im?`inputmode="${fl.im}"`:''}>${u?`<span>${e(u)}</span>`:''}</div>`;
  const lab=/one|many|photo/.test(fl.t)?`<span class="lab ${fl.m?'must':''}" id="l-${e(id)}">${e(fl.l)}</span>`:`<label class="${fl.m?'must':''}" for="${e(id)}">${e(fl.l)}</label>`;
- return`<div class="f" id="w-${e(k)}" tabindex="-1"><div class="hd">${lab}${fl.m?`<button type="button" class="na" id="na-${e(k)}" data-na="${e(k)}" aria-pressed="${!!na}">Entfällt</button>`:''}</div>${fl.h?`<p class="hint">${e(fl.h)}</p>`:''}${b}</div>`}
+ return`<div class="f" id="w-${e(k)}" tabindex="-1"><div class="hd">${lab}${fl.m?`<button type="button" class="na" id="na-${e(k)}" data-na="${e(k)}" aria-pressed="${!!na}">Entfällt</button>`:''}</div>${h?`<p class="hint">${e(h)}</p>`:''}${b}</div>`}
 const roomHtml=()=>rooms(cur).map((r,i)=>`<section class="room"><div class="hd"><h3>${esc(cur.f['r:'+r+':name']?.v||'Raum '+(i+1))}</h3><button type="button" class="flat danger" data-rdel="${r}">Entfernen</button></div>${ROOM.map(x=>field(x,'r:'+r+':')).join('')}<div class="acts"><button type="button" data-rdup="${r}">Als neuen Raum kopieren</button></div></section>`).join('')+'<div class="acts" style="margin-top:16px"><button type="button" class="cam" id="w-addroom" data-radd="1">Raum hinzufügen</button></div>';
 function endHtml(){const h=hints(cur),g=S.map((s,i)=>[s,i,missing(cur,s)]).filter(x=>x[2].length),n=g.reduce((a,x)=>a+x[2].length,0);
  return`<section class="sec"><h2>${n?n+(n==1?' Pflichtpunkt ist':' Pflichtpunkte sind')+' noch offen':'Alles aufgenommen'}</h2>${n?`<p class="hint">Antippen, um direkt hinzuspringen. Am besten erledigen, solange du noch vor Ort bist.</p><ul class="miss">${g.map(([s,i,l])=>l.map(x=>`<li><button type="button" data-jump="${i}" data-to="${esc(x.k)}">${x.ph?'Foto: ':''}${esc(x.l)}<small>${s.n}</small></button></li>`).join('')).join('')}</ul>`:'<p>Du kannst die Baustelle verlassen und das Angebot vorbereiten.</p>'}</section>
  <section><h2>Heizlast</h2>${live('all')}</section><section class="sec"><h2>Das solltest du beachten</h2>${h.length?'<ul>'+h.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'<p>Aus den bisherigen Angaben ergibt sich nichts Auffälliges.</p>'}</section>
+ <section><h2>Förderung</h2>${kfwHtml(cur)}</section><section class="sec"><h2>Bosch-Vorauswahl</h2>${boschHtml(cur)}</section>
  ${S[S.length-1].f.map(x=>field(x)).join('')}<section class="sec"><h2>Bericht</h2><div class="acts"><button type="button" class="main" id="pdf" ${dl?'':'hidden'}>PDF mit Fotos speichern</button><button type="button" id="copy">Als Text kopieren</button></div></section>`}
-function stepHtml(){const s=S[step];return`<div class="top"><div class="wrap bar"><div class="row"><button id="homeb">Übersicht</button><button id="list">Alle Schritte</button></div><h1>${s.n}</h1><p>${s.z}, Schritt ${step+1} von ${S.length}</p><div class="pipe" aria-hidden="true"></div></div></div>
+function stepHtml(){const s=S[step];if(calc())return`<div class="top"><div class="wrap bar"><div class="row"><button id="homeb">Übersicht</button><button data-calc="${s.id=='bosch'?'foerder':'bosch'}">${s.id=='bosch'?'Förderrechner':'Bosch-Vorauswahl'}</button></div><h1>${s.n}</h1><p>Schnellrechner, ohne Kundendaten und ohne Speichern</p></div></div><div class="wrap"><form autocomplete="off">${s.f.map(x=>field({...x,m:0})).join('')}<div id="live">${live(s.live)}</div></form></div><div class="foot"><div class="wrap" style="display:block"><div id="sum">${kurz(s.live)}</div></div></div>`;return`<div class="top"><div class="wrap bar"><div class="row"><button id="homeb">Übersicht</button><button id="list">Alle Schritte</button></div><h1>${s.n}</h1><p>${s.z}, Schritt ${step+1} von ${S.length}</p><div class="pipe" aria-hidden="true"></div></div></div>
  <div class="wrap"><p id="stat"></p><form autocomplete="off">${s.info?`<div class="note">${s.info}</div>`:''}${s.end?endHtml():s.f.map(x=>field(x)).join('')}${s.rooms?roomHtml():''}<div id="live">${s.live?live(s.live):''}</div><div id="nag"></div></form></div>
- <div class="foot"><div class="wrap">${step?'<button id="back">Zurück</button>':''}<button class="main" id="next">${s.end?'Fertig':'Weiter'}</button></div></div>`}
+ <div class="foot"><div class="wrap" id="sum" style="display:${s.live&&kurz(s.live)?'block':'none'}">${s.live?kurz(s.live):''}</div><div class="wrap">${step?'<button id="back">Zurück</button>':''}<button class="main" id="next">${s.end?'Fertig':'Weiter'}</button></div></div>`}
 function pipe(){const e=document.querySelector('.pipe');if(e)e.innerHTML=S.slice(0,-1).map((s,i)=>{const o=missing(cur,s).length;return`<i class="${o?(i<step?'o':''):'d'} ${i==step?'n':''}"></i>`}).join('')}
 function drawNag(){const e=$('nag');if(!e)return;const l=nag===step?missing(cur,S[step]):[];e.innerHTML=l.length?`<div class="note warn"><b>Hier fehlt noch etwas</b><ul>${l.map(x=>`<li>${x.ph?'Foto: ':''}${esc(x.l)}</li>`).join('')}</ul><p style="margin-top:8px">Noch einmal auf „Weiter“ tippen, um es später zu ergänzen.</p></div>`:''}
 async function thumbs(root=document){for(const im of root.querySelectorAll('img[data-src]')){im.src=await src(im.dataset.src)||'';im.removeAttribute('data-src')}}
 async function src(i){if(urls[i])return urls[i];const b=await blob(i);if(b)return urls[i]=URL.createObjectURL(b);const a=cur?.p[i]?.a;return a?'/_blob/'+encodeURIComponent(a):null}
 function render(keep){const y=scrollY,a=document.activeElement?.id;if(view!='home'&&!cur)view='home';$('app').innerHTML=view=='home'?home():stepHtml();stat();if(view!='home'){pipe();drawNag();thumbs()}
  if(keep){scrollTo(0,y);if(a)$(a)?.focus({preventScroll:true})}else scrollTo(0,0);hot()}
-const hot=()=>{try{window.claude?.hot?.snapshot(()=>({view,step,id:cur?.id,y:scrollY}))}catch(e){}};
+const hot=()=>{try{window.claude?.hot?.snapshot(()=>({view,step,id:cur?.id,y:scrollY,c:calc()?cur.f:null}))}catch(e){}};
 function go(n){step=n;nag=null;render()}
 let tt;const toast=x=>{$('toast').textContent=x;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',5000)};
 function jump(i,k){go(i);const e=$('w-'+k);if(e){e.scrollIntoView({block:'center'});(e.querySelector('input,textarea')||e).focus({preventScroll:true})}}
@@ -355,14 +452,16 @@ for(const i of['cam','gal'])$(i).addEventListener('change',e=>{const l=[...e.tar
 async function showPic(i){const d=$('dlg');d.innerHTML='<h2>Foto prüfen</h2><p class="hint">Scharf und alles lesbar?</p><img alt="Foto in groß"><div class="acts"><button class="danger" id="pdel">Foto löschen</button><button class="main" id="pok">Passt</button></div>';d.querySelector('img').src=await src(i)||'';d.showModal();$('pok').onclick=()=>d.close();$('pdel').onclick=()=>{d.close();cur.p[i].d=1;drop(i);touch(cur);render(true)}}
 
 /* ---------- Bericht ---------- */
-const val=(c,fl,pre)=>{const v=c.f[pre+fl.k]?.v;if(!filled(c,fl,pre))return c.f['na:'+pre+fl.k]?.v?'entfällt':'';const u=typeof fl.u=='function'?fl.u(getter(c,pre)):fl.u;return(Array.isArray(v)?v.join(', '):fl.t=='date'?String(v).split('-').reverse().join('.'):String(v))+(u?' '+u:'')};
-function report(c){const out=[],rows=(fs,pre)=>{const g=getter(c,pre);return fs.filter(x=>x.t!='photo'&&vis(x,g)).map(x=>[x.l,val(c,x,pre)]).filter(x=>x[1])};
+const val=(c,fl,pre)=>{const v=c.f[pre+fl.k]?.v||(fl.def?fl.def(getter(c,pre)):c.f[pre+fl.k]?.v);if(!filled(c,fl,pre))return c.f['na:'+pre+fl.k]?.v?'entfällt':'';const u=typeof fl.u=='function'?fl.u(getter(c,pre)):fl.u;return(Array.isArray(v)?v.join(', '):fl.t=='date'?String(v).split('-').reverse().join('.'):String(v))+(u?' '+u:'')};
+function report(c){const out=[],rows=(fs,pre)=>{const g=getter(c,pre);return fs.filter(x=>x.t!='photo'&&!x.dup&&vis(x,g)).map(x=>[x.l,val(c,x,pre)]).filter(x=>x[1])};
  for(const s of S){out.push([s.n,rows(s.f,'')]);if(s.rooms)rooms(c).forEach((r,i)=>out.push([c.f['r:'+r+':name']?.v||'Raum '+(i+1),rows(ROOM,'r:'+r+':').filter(x=>x[0]!='Raum')]))}
  const L=load(c),N=noise(c);const e=[];if(L?.kw)e.push(['Heizlast, Überschlag',de(L.lo,1)+' bis '+de(L.up,1)+' kW (ersetzt keine Berechnung nach DIN EN 12831)']);if(N)e.push(['Schall am Nachbarfenster, Überschlag',de(N.lp)+' dB(A)']);if(e.length)out.push(['Auswertung',e]);
+ const K=kfw(c),B=boschCalc(c);if(K)out.push(['KfW-Förderung, unverbindlich',K.nein.length?[['Ergebnis','Keine Förderung. '+K.nein.join(' ')]]:[['Gesamtkosten',eur(K.ko)],['Förderfähig',eur(K.foe)],['Grundförderung 30 %',eur(K.G1)],['Klimageschwindigkeits-Bonus '+K.kl+' %',eur(K.G2)+(K.kl?'':' ('+K.kw+')')],['Einkommens-Bonus '+K.ei+' %',eur(K.G3)+(K.ei?'':' ('+K.ew+')')],['KfW zahlt'+(K.offen?' mindestens':''),eur(K.sum)],['Kunde zahlt '+(K.offen?'höchstens':'selbst'),eur(K.rest)],['Gilt für Antrag am',dd(K.d)]]]);
+ if(B.sel)out.push(['Bosch-Vorauswahl',[['Bedarf',de(B.Q,1)+' kW bei '+de(B.t).replace('−','-')+' °C ('+B.quelle+')'],['Außengerät','Bosch AW '+B.sel.b.n],['Leistung am kältesten Tag',de(B.sel.p,1)+' kW bei 55 °C Vorlauf']]]);
  return out.filter(x=>x[1].length)}
 const openList=c=>S.flatMap(s=>missing(c,s).map(x=>s.n+': '+(x.ph?'Foto ':'')+x.l));
 const asText=c=>['Wärmepumpen-Check',...report(c).map(([t,r])=>'\n'+t+'\n'+r.map(x=>x[0]+': '+x[1]).join('\n')),hints(c).length?'\nZu beachten\n'+hints(c).map(x=>'- '+x).join('\n'):'',openList(c).length?'\nNoch offen\n'+openList(c).map(x=>'- '+x).join('\n'):''].filter(Boolean).join('\n');
-async function pdf(c){const d=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),X=18,W=174;let y=20,failed=0;const cl=s=>String(s).replace(/[„“]/g,'"').replace(/[^\x09\x0a\x20-\x7e\u00a0-\u00ff€–]/g,'?');
+async function pdf(c){const d=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),X=18,W=174;let y=20,failed=0;const cl=s=>String(s).replace(/[„“]/g,'"').replace(/−/g,'-').replace(/[^\x09\x0a\x20-\x7e\u00a0-\u00ff€–]/g,'?');
  const need=h=>{if(y+h>282){d.addPage();y=20}},H=t=>{need(20);y+=5;d.setFont('helvetica','bold').setFontSize(14).setTextColor(11,87,164).text(cl(t),X,y);y+=2;d.setDrawColor(11,87,164).line(X,y,X+W,y);y+=6;d.setTextColor(20,32,44)};
  d.setFont('helvetica','bold').setFontSize(22).setTextColor(20,32,44).text(cl('Wärmepumpen-Check'),X,y);y+=5;
  const list=a=>{d.setFont('helvetica','normal').setFontSize(10);for(const x of a){const l=d.splitTextToSize(cl('- '+x),W);need(l.length*4.6+1);d.text(l,X,y);y+=l.length*4.6+1}};
@@ -377,16 +476,17 @@ async function pdf(c){const d=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),X=
 /* ---------- Bedienung ---------- */
 $('app').addEventListener('submit',e=>e.preventDefault());
 let had=null;
-$('app').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;setv(k,e.target.value);const s=S[step];if(s.live)$('live').innerHTML=live(s.live);pipe();drawNag()});
+$('app').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;setv(k,e.target.value);const s=S[step];if(s.live){$('live').innerHTML=live(s.live);const u=$('sum');u.textContent=kurz(s.live);u.style.display=u.textContent?'block':'none'};pipe();drawNag()});
 $('app').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(b.id=='new'){const id=uid();cur=recs[id]={id,t:0,f:{datum:{v:today(),t:Date.now()}},p:{}};touch(cur);view='step';go(0)}
+ else if(d.calc){if(!calc())cur={id:'_c',t:0,_s:0,f:{},p:{}};view='step';go(S.findIndex(s=>s.id==d.calc))}
  else if(d.open){cur=recs[d.open];view='step';const i=S.findIndex(s=>missing(cur,s).length);go(i<0?S.length-1:i)}
  else if(d.del){const c=recs[d.del];ask('Besichtigung löschen?',(c.f.name?.v||'Ohne Namen')+' mit allen Fotos. Das lässt sich nicht rückgängig machen.','Endgültig löschen',()=>{for(const i in c.p){c.p[i].d=1;drop(i)}c.del=Date.now();c.f={};touch(c);render(true)})}
  else if(b.id=='homeb'){view='home';cur=null;render()}
  else if(b.id=='list'){let z='';const g=$('dlg');g.innerHTML='<h2>Alle Schritte</h2><div class="steps">'+S.map((s,i)=>{const o=missing(cur,s).length,h=z!=s.z?`<p class="z">${z=s.z}</p>`:'';return h+`<button data-s="${i}" ${i==step?'aria-current="step"':''}><span>${s.n}</span>${s.end?'':`<b class="${o?'':'ok'}">${o?o+' offen':'fertig'}</b>`}</button>`}).join('')+'</div>';g.showModal();g.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{g.close();go(+x.dataset.s)})}
  else if(b.id=='back')go(step-1);
  else if(b.id=='next'){if(S[step].end){view='home';cur=null;return render()}if(missing(cur,S[step]).length&&nag!==step){nag=step;drawNag();$('nag').scrollIntoView({block:'end'});scrollBy(0,90)}else go(step+1)}
- else if(d.one){setv(d.one,G(d.one)===d.v?'':d.v);render(true)}
+ else if(d.one){setv(d.one,G(d.one)===d.v&&!DEFS[d.one]?'':d.v);render(true)}
  else if(d.many){const none=/^(Nichts|Keine|Unbekannt)/,o=G(d.many)||[];setv(d.many,o.includes(d.v)?o.filter(x=>x!=d.v):none.test(d.v)?[d.v]:[...o.filter(x=>!none.test(x)),d.v]);render(true)}
  else if(d.na){setv('na:'+d.na,G('na:'+d.na)?0:1);render(true)}
  else if(d.shoot){slot=d.shoot;$('cam').click()}else if(d.gal){slot=d.gal;$('gal').click()}
@@ -400,7 +500,7 @@ $('app').addEventListener('click',async e=>{const b=e.target.closest('button');i
   catch(x){if(x?.code!='declined')toast(x?.code=='host_unavailable'?'Diese App kann keine Dateien speichern. Öffne die Seite im Browser.':'Das PDF konnte nicht gespeichert werden. Bitte noch einmal versuchen.')}
   b.disabled=false;b.textContent='PDF mit Fotos speichern'}
 });
-const boot=async h=>{h=h||{};await openDb();if(h.id&&recs[h.id]&&!recs[h.id].del&&h.view=='step'){cur=recs[h.id];view='step';step=h.step||0}render();if(h.y)scrollTo(0,h.y);cloudStart()};
+const boot=async h=>{h=h||{};await openDb();if(h.id&&recs[h.id]&&!recs[h.id].del&&h.view=='step'){cur=recs[h.id];view='step';step=h.step||0}else if(h.id=='_c'&&h.view=='step'){cur={id:'_c',t:0,f:h.c||{},p:{}};view='step';step=h.step||0}render();if(h.y)scrollTo(0,h.y);cloudStart()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
 </script></body></html>
